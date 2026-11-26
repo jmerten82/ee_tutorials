@@ -1,6 +1,6 @@
 # Hands-On Soldering: A Practical Course
 
-*With a practice track for the REASON build. Last updated 2026-11-07.*
+*With a practice track for the REASON build. Last updated 2026-11-26.*
 
 **Shopping list:** see [Everything you need for all lessons](#everything-you-need-for-all-lessons).
 
@@ -30,6 +30,7 @@ Work in sessions of 60–90 minutes. Fine motor control degrades with fatigue fa
 
 - [ESP32 Hands-On](../esp32/README.md) and [Teensy 4.1 Hands-On](../teensy41/README.md) start where Lesson 2 ends. Both expect you to solder headers onto a module ([Exercise 6.4](#exercise-64-straight-headers-on-modules)) and to move a finished breadboard circuit onto perfboard.
 - [Oscilloscope Hands-On](../sds804x-hd/README.md) measures the [555 blinker](#exercise-23-build-a-555-led-blinker) from Lesson 2, and its current-sense lead uses the cable skills of [Exercise 6.1](#exercise-61-usb-cable-surgery-do-3).
+- [Signal Playground](../teensy-scope/README.md), nine games for the Teensy 4.1 and the scope, needs only the Teensy's headers soldered.
 - The [oscilloscope buying guide](../oscilloscope/README.md) explains what a scope adds at the soldering bench: finding intermittent joints and checking a first power-up.
 - The REASON courses take these joints further: [Power and USB for Multi-Board Builds](../power-usb/README.md) powers and measures the harness and USB leads, [Safe Actuator Control](../xiao-interlock/README.md) turns the interlock board of Exercise 6.5 into the tower 2 controller, and [DYNAMIXEL Hands-On](../dynamixel/README.md) brings up the servos.
 

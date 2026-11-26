@@ -1,6 +1,6 @@
 # Teensy 4.1 Hands-On: A Practical Course
 
-*From the first blink to a USB MIDI desk synth, on real parts. Last updated 2026-11-07.*
+*From the first blink to a USB MIDI desk synth, on real parts. Last updated 2026-11-26.*
 
 **Shopping list:** see [Everything you need for all lessons](#everything-you-need-for-all-lessons).
 
@@ -42,6 +42,7 @@ Work in sessions of 60–90 minutes and stop with something working. When a sket
 - [Hands-On Soldering](../soldering/README.md): Lessons 0 to 2 before this course, and [Exercise 6.4](../soldering/README.md#exercise-64-straight-headers-on-modules) as a rehearsal for the headers in Exercise 0.1.
 - [ESP32 Hands-On](../esp32/README.md) covers the same basics with Wi-Fi, deep sleep and battery life instead of USB devices and audio. Do the two courses in either order.
 - [Oscilloscope Hands-On](../sds804x-hd/README.md) uses the Teensy for its fastest signals: pin edges in [Lesson 5](../sds804x-hd/README.md#lesson-5-edges-and-probing), MQS audio in [Exercise 4.6](../sds804x-hd/README.md#exercise-46-optional-teensy-mqs-audio) and the CAN bus in [Exercise 8.4](../sds804x-hd/README.md#exercise-84-can). Look for **With a scope** tips in the lessons below.
+- [Signal Playground](../teensy-scope/README.md) puts this board and the scope on one bench for nine short games: a speed trap, a reaction duel, hide and seek with triggers, drawing in XY mode, secret messages and sound. A good break after Lesson 2.
 - The [oscilloscope buying guide](../oscilloscope/README.md) lists what a scope shows in each exercise of this course.
 - For REASON's towers: [DYNAMIXEL Hands-On](../dynamixel/README.md), [Safe Actuator Control](../xiao-interlock/README.md) and [Power and USB for Multi-Board Builds](../power-usb/README.md).
 
@@ -406,6 +407,8 @@ void loop() {
 
 > **Tip:** With a scope, measure interrupt latency and timer jitter: [Exercise 3.4](../sds804x-hd/README.md#exercise-34-interrupt-latency) of the oscilloscope course shows the method on the ESP32; it works the same way here with `digitalWriteFast()`.
 
+> **Tip:** As a game: the [reaction duel](../teensy-scope/README.md#lesson-2-reaction-duel) of the Signal Playground times you against the Teensy's own interrupt.
+
 ### Exercise 1.6: How fast is a pin?
 
 The processor counts its own clock cycles in `ARM_DWT_CYCCNT`. That lets you time code without an oscilloscope.
@@ -446,6 +449,8 @@ void loop() {
 **Test:** `digitalWriteFast()` is several times faster, and both scale with the CPU speed. Record the numbers in the log.
 
 > **Tip:** With a scope, look at the square wave itself: [Exercise 5.1](../sds804x-hd/README.md#exercise-51-how-fast-is-a-teensy-pin) of the oscilloscope course measures this pin's frequency and edges, and [Exercise 5.2](../sds804x-hd/README.md#exercise-52-the-long-ground-lead) shows what a long ground lead does to them.
+
+> **Tip:** As a game: the [speed trap](../teensy-scope/README.md#lesson-1-speed-trap) of the Signal Playground pushes a PWM pin to 75 MHz and finds out where the scope stops seeing a square wave.
 
 ## Lesson 2: Analog in, PWM out, and switching real loads
 
@@ -959,6 +964,8 @@ void loop() {
 
 > **Tip:** With a scope, see how MQS makes sound: [Exercise 4.6](../sds804x-hd/README.md#exercise-46-optional-teensy-mqs-audio) of the oscilloscope course shows the fast switching and its spectrum.
 
+> **Tip:** As a game: [Sound you can see](../teensy-scope/README.md#lesson-7-sound-you-can-see) in the Signal Playground hides a three-note chord for the scope's FFT to name.
+
 ### Exercise 5.2: A synth you play over USB MIDI
 
 Set **Tools ▸ USB Type ▸ Serial + MIDI**. The sketch registers functions that `usbMIDI.read()` calls whenever a message arrives.
@@ -1062,6 +1069,8 @@ void loop() {
 **Test:** "ping" and "pong" alternate every second. Real serial devices (a GPS module, a DIN MIDI port, another microcontroller) connect the same way, at 3.3 V levels.
 
 > **Tip:** With a scope, decode the serial frames and measure the baud rate: [Exercise 8.1](../sds804x-hd/README.md#exercise-81-uart) of the oscilloscope course.
+
+> **Tip:** As a game: [Secret messages](../teensy-scope/README.md#lesson-6-secret-messages) in the Signal Playground sends a secret word at a secret baud rate, and adds SPI.
 
 ### Exercise 6.2: An I2C sensor and an OLED
 

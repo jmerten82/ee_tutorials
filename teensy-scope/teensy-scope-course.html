@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signal Playground: Teensy 4.1 Meets the SDS804X HD</title><style>/* Web page for every course (tools/build-course.mjs). The PDF is the version meant for paper. */
+:root { --ink: #111; --muted: #444; --line: #bbb; --tint: #f2f2f2; --accent: #000; --bg: #fff; }
+* { box-sizing: border-box; }
+html { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 17px; color: var(--ink); background: var(--bg); }
+body { margin: 0; line-height: 1.55; }
+main { max-width: 50rem; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+h1 { font-size: 2.2rem; line-height: 1.15; margin: 0.5rem 0 0.3rem; padding-bottom: 0.4rem; border-bottom: 5px solid var(--accent); }
+h2 { font-size: 1.6rem; line-height: 1.2; margin: 3.2rem 0 1rem; padding-bottom: 0.25rem; border-bottom: 3px solid var(--accent); }
+h3 { font-size: 1.15rem; margin: 2rem 0 0.6rem; padding-left: 0.5rem; border-left: 5px solid var(--accent); }
+.sub { color: var(--muted); }
+p { margin: 0 0 0.9rem; }
+
+.toc-head { font-size: 1.2rem; margin-top: 1.5rem; }
+.toc { columns: 2 18rem; column-gap: 2rem; }
+.toc-row { display: block; padding: 0.15rem 0; text-decoration: none; break-inside: avoid; }
+.toc-row:hover .toc-text { text-decoration: underline; }
+.toc-dots, .toc-page { display: none; }
+.howto { margin: 1.5rem 0; border: 2px solid var(--accent); padding: 0.7rem 1rem; }
+
+p.goal { border: 2px solid var(--accent); padding: 0.7rem 1rem; }
+p.label { font-size: 1.05rem; margin: 1.4rem 0 0.4rem; }
+
+ol { counter-reset: step; list-style: none; padding-left: 0; }
+ol > li { counter-increment: step; position: relative; padding-left: 2.3rem; margin: 0 0 0.55rem; min-height: 1.6rem; }
+ol > li::before { content: counter(step); position: absolute; left: 0; top: 0.05rem; width: 1.55rem; height: 1.55rem; background: var(--accent); color: #fff; font-weight: 700; font-size: 0.85rem; line-height: 1.55rem; text-align: center; border-radius: 4px; }
+ul { padding-left: 1.4rem; }
+ul > li { margin-bottom: 0.3rem; }
+ul.tasks { list-style: none; padding-left: 0; }
+ul.tasks > li { position: relative; padding-left: 1.9rem; }
+.box { position: absolute; left: 0; top: 0.2rem; width: 1.15rem; height: 1.15rem; border: 2px solid var(--accent); border-radius: 2px; }
+
+.table-wrap { overflow-x: auto; margin: 0.5rem 0 1.2rem; }
+table { border-collapse: collapse; width: 100%; font-size: 0.88rem; line-height: 1.4; }
+th, td { border: 1px solid var(--line); padding: 0.4rem 0.55rem; vertical-align: top; text-align: left; }
+th { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+figure { margin: 1.4rem 0; }
+figure img, figure svg { display: block; width: 100%; height: auto; }
+figcaption { font-size: 0.88rem; color: var(--muted); margin-top: 0.4rem; padding-top: 0.4rem; border-top: 1px solid var(--line); }
+.cover-fig img { max-width: 40rem; }
+
+code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.86em; }
+p code, li code, td code { background: var(--tint); padding: 0.05rem 0.25rem; border-radius: 3px; }
+.code { border: 1px solid var(--line); border-left: 5px solid var(--accent); margin: 0.8rem 0 1.2rem; background: #fafafa; }
+.code-label { background: var(--accent); color: #fff; font: 700 0.75rem ui-monospace, Menlo, monospace; padding: 0.2rem 0.6rem; }
+.code pre { margin: 0; padding: 0.7rem 0.9rem; overflow-x: auto; font-size: 0.85rem; line-height: 1.45; }
+
+.callout { border: 2px solid var(--accent); padding: 0.7rem 1rem 0.2rem 3rem; margin: 1rem 0 1.3rem; position: relative; }
+.callout::before { position: absolute; left: 0.8rem; top: 0.75rem; width: 1.4rem; height: 1.4rem; line-height: 1.25rem; text-align: center; font-weight: 700; border: 2px solid var(--accent); border-radius: 50%; }
+.callout.warn { border-width: 3px; }
+.callout.warn::before { content: "!"; background: var(--accent); color: #fff; }
+.callout.tip::before { content: "→"; }
+.callout.note::before { content: "i"; font-family: Georgia, serif; }
+
+.card { position: relative; border: 2px dashed var(--accent); padding: 1rem 1.2rem 0.4rem; margin: 1.6rem 0; }
+.card .cut { position: absolute; top: -0.7rem; left: 1rem; background: var(--bg); padding: 0 0.4rem; font-size: 0.75rem; }
+.card h3 { margin-top: 0.3rem; }
+.card.wall ul.tasks > li { font-size: 1.25rem; font-weight: 700; }
+
+/* Worksheets are drawn for paper; on screen they just need to fit */
+.worksheet svg { max-width: 100%; height: auto; }
+.fields { display: flex; gap: 1rem; margin: 0.5rem 0 1rem; flex-wrap: wrap; }
+.fields span { flex: 1; min-width: 8rem; border-bottom: 1px solid var(--accent); padding-top: 1.2rem; font-size: 0.8rem; }
+
+@media (max-width: 600px) { html { font-size: 16px; } h1 { font-size: 1.8rem; } }
+@media print { main { max-width: none; padding: 0; } h2 { break-before: page; } figure, .code, .callout, .card, tr { break-inside: avoid; } }
+</style></head>
+<body class="html"><main>
+<section class="cover">
+  <h1>Signal Playground: Teensy 4.1 Meets the SDS804X HD</h1>
+  <p class="sub">Nine games for two instruments: the Teensy 4.1 makes signals, hides things in them and keeps secrets; the Siglent SDS804X HD finds them out. Last updated 2026-11-26.</p>
+  <figure class="cover-fig"><img src="diagrams/01-players.svg" alt=""></figure>
+  <p><strong>Shopping list:</strong> see <a href="#everything-you-need-for-all-lessons">Everything you need for all lessons</a>. If you have done the Teensy and oscilloscope courses, you already own nearly all of it.</p><p><strong>Printable version:</strong> print <a href="teensy-scope-course.pdf"><code>teensy-scope-course.pdf</code></a>. It has the whole course, high-contrast drawings, cut-out reference cards and a score sheet. You can also read <a href="teensy-scope-course.html"><code>teensy-scope-course.html</code></a> in a browser. The drawings live in <a href="diagrams/"><code>diagrams/</code></a> as SVG, with high-contrast print versions in <a href="diagrams/print/"><code>diagrams/print/</code></a>; their sources are in <a href="diagrams/src/"><code>diagrams/src/</code></a>. From the repository root, <code>node tools/render-diagrams.mjs teensy-scope</code> rebuilds the drawings and <code>node tools/build-course.mjs teensy-scope</code> rebuilds the HTML and the PDF.</p>
+  <h2 class="toc-head">Contents</h2>
+  <nav class="toc"><a class="toc-row" href="#how-to-use-this-course"><span class="toc-text">How to use this course</span><span class="toc-dots"></span><span class="toc-page"></span></a><a class="toc-row" href="#the-two-players"><span class="toc-text">The two players</span><span class="toc-dots"></span><span class="toc-page"></span></a><a class="toc-row" href="#safety-for-two-instruments"><span class="toc-text">Safety for two instruments</span><span class="toc-dots"></span><span class="toc-page"></span></a><a class="toc-row" href="#everything-you-need-for-all-lessons"><span class="toc-text">Everything you need for all lessons</span><span class="toc-dots"></span><span class="toc-page"></span></a><a class="toc-row" href="#lesson-0-build-the-playground"><span class="toc-text">Lesson 0: Build the playground</span><span class="toc-dots"></span><span class="toc-page"></span></a><a class="toc-row" href="#lesson-1-speed-trap"><span class="toc-text">Lesson 1: Speed trap</span><span class="toc-dots"></span><span class="toc-page"></span></a><a class="toc-row" href="#lesson-2-reaction-duel"><span class="toc-text">Lesson 2: Reaction duel</span><span class="toc-dots"></span><span class="toc-page"></span></a><a class="toc-row" href="#lesson-3-hide-and-seek"><span class="toc-text">Lesson 3: Hide and seek</span><span class="toc-dots"></span><span class="toc-page"></span></a><a class="toc-row" href="#lesson-4-draw-on-the-scope"><span class="toc-text">Lesson 4: Draw on the scope</span><span class="toc-dots"></span><span class="toc-page"></span></a><a class="toc-row" href="#lesson-5-the-teensy-plays-oscilloscope"><span class="toc-text">Lesson 5: The Teensy plays oscilloscope</span><span class="toc-dots"></span><span class="toc-page"></span></a><a class="toc-row" href="#lesson-6-secret-messages"><span class="toc-text">Lesson 6: Secret messages</span><span class="toc-dots"></span><span class="toc-page"></span></a><a class="toc-row" href="#lesson-7-sound-you-can-see"><span class="toc-text">Lesson 7: Sound you can see</span><span class="toc-dots"></span><span class="toc-page"></span></a><a class="toc-row" href="#lesson-8-capstone-the-mystery-box"><span class="toc-text">Lesson 8: Capstone: the mystery box</span><span class="toc-dots"></span><span class="toc-page"></span></a><a class="toc-row" href="#troubleshooting"><span class="toc-text">Troubleshooting</span><span class="toc-dots"></span><span class="toc-page"></span></a><a class="toc-row" href="#reference-cards-and-practice-log"><span class="toc-text">Reference cards and practice log</span><span class="toc-dots"></span><span class="toc-page"></span></a><a class="toc-row" href="#sources"><span class="toc-text">Sources</span><span class="toc-dots"></span><span class="toc-page"></span></a></nav>
+  
+</section>
+<section class="chapter" id="how-to-use-this-course"><h2>How to use this course</h2><p>This course puts your two best instruments on the same bench and lets them play against each other. The Teensy 4.1 is the <strong>trickster</strong>: it makes signals, as fast, as odd and as secret as it can. The SDS804X HD is the <strong>detective</strong>: it has to see them, measure them and work out what the Teensy is up to. You are the referee, and in one game the third player.</p><p>Each lesson is a game. In each one the Teensy shows off something it is good at, the scope shows off something <em>it</em> is good at, and usually one of them reaches a limit. Those limits are the point: you learn what an instrument can do by finding out where it stops.</p><p>Most games end with a <strong>reveal</strong>. The sketch picks its secrets at random; you measure them with the scope, write your answers on the score sheet, and then send <code>r</code> in the Serial Monitor. The Teensy confesses, and you see whether the detective was right.</p><p>You build one breadboard circuit, the <strong>playground</strong>, in Lesson 0 and never rewire it. Every later lesson only uploads a new sketch and moves the probes.</p><div class="table-wrap"><table><thead><tr><th>Lesson</th><th>Skill</th><th>Bench time</th><th>Pass criterion</th></tr></thead><tbody><tr><td>0</td><td>Build the playground; first trace</td><td>1 h</td><td>The 1 kHz, 25 % signal on FAST found and measured by hand</td></tr><tr><td>1</td><td>Speed trap: how fast is the Teensy, how fast is the scope</td><td>1 h</td><td>You can say at which frequency the square wave stopped being square, and why</td></tr><tr><td>2</td><td>Reaction duel: single shots, two channels, delay measurements</td><td>1 h</td><td>Your reaction time from the scope agrees with the Teensy's within 1 ms; the Teensy's own reaction time measured</td></tr><tr><td>3</td><td>Hide and seek: Pulse, Interval and Runt triggers, History, Search</td><td>1.5 h</td><td>All three hidden faults found, with their rate, before the reveal</td></tr><tr><td>4</td><td>Draw on the scope: PWM as an analog output, RC filters, XY mode</td><td>1.5 h</td><td>A heart on the screen, and the ripple of the filter measured</td></tr><tr><td>5</td><td>The Teensy plays oscilloscope: sampling and aliasing</td><td>1 h</td><td>You predict the false frequency the Teensy will report before it reports it</td></tr><tr><td>6</td><td>Secret messages: UART and SPI decoding</td><td>1.5 h</td><td>Both secret words and both speeds found before the reveal</td></tr><tr><td>7</td><td>Sound you can see: MQS audio and the FFT</td><td>1 h</td><td>The three notes of a mystery chord named from the FFT</td></tr><tr><td>8</td><td>Capstone: the mystery box</td><td>1.5 h</td><td>At least six of the eight secrets right on the first reveal</td></tr></tbody></table></div><p>About 11 hours in total. Work in sessions of 60 to 90 minutes: one game is one session. Switch the scope on when you sit down; it needs about 20 minutes to warm up before its specifications apply.</p><p><strong>What you should already know.</strong> How to upload a sketch to the Teensy and open the Serial Monitor (<a href="../teensy41/teensy41-course.html#lesson-0-meet-the-board">Teensy Lesson 0</a>), and how to connect and compensate a probe (<a href="../sds804x-hd/sds804x-hd-course.html#lesson-0-meet-the-scope">oscilloscope Lesson 0</a>). Everything else is explained here in short, with a link to the lesson that explains it at length.</p><h3 id="related-courses">Related courses</h3><ul><li><a href="../teensy41/teensy41-course.html">Teensy 4.1 Hands-On</a> teaches the board properly: power, pins, timing, USB, audio and buses. This course borrows its Lesson 0 and shows on the scope what its Lessons 1, 2, 5 and 6 do.</li><li><a href="../sds804x-hd/sds804x-hd-course.html">Oscilloscope Hands-On</a> teaches the scope properly, with the ESP32 as its signal source. This course is the playful companion: shorter, with the Teensy as the source, and with XY mode, the Runt and Interval triggers and SPI decoding, which that course only mentions.</li><li>The <a href="../oscilloscope/oscilloscope-guide.html">oscilloscope buying guide</a> explains bandwidth, sample rate and memory, the numbers on the scope's player card.</li><li><a href="../esp32/esp32-course.html">ESP32 Hands-On</a>: the same games can be played with an ESP32, but the sketches here use Teensy-only features (<code>IntervalTimer</code>, <code>delayNanoseconds()</code>, the Audio library).</li><li><a href="../soldering/soldering-course.html">Hands-On Soldering</a>: the Teensy's headers, if they are not soldered yet.</li><li>For REASON's towers, the skills practised here are used in earnest in <a href="../dynamixel/dynamixel-course.html">DYNAMIXEL Hands-On</a> (decoding a serial bus), <a href="../xiao-interlock/xiao-interlock-course.html">Safe Actuator Control</a> (reaction times and fault hunting) and <a href="../power-usb/power-usb-course.html">Power and USB for Multi-Board Builds</a> (ripple).</li></ul></section>
+<section class="chapter" id="the-two-players"><h2>The two players</h2><figure><img src="diagrams/01-players.svg" alt="The two players: Teensy 4.1 and SDS804X HD"><figcaption>The Teensy's numbers are from PJRC's Teensy 4.1 page, the scope's from Siglent's data sheet.</figcaption></figure><h3 id="the-trickster-teensy-41">The trickster: Teensy 4.1</h3><p>A Teensy 4.1 is a 600 MHz computer with 55 pins. For this course, four of its talents matter:</p><ul><li><strong>It is fast.</strong> One pass of a simple loop takes a few nanoseconds, and its PWM timers count a 150 MHz clock, so it can make square waves well above the frequency where the scope can still show them as squares (Lesson 1).</li><li><strong>It keeps exact time.</strong> Four <code>IntervalTimer</code>s call your code at fixed intervals, to the microsecond, whatever the rest of the sketch is doing. Every game here runs on them.</li><li><strong>It speaks many languages.</strong> Eight serial ports, three SPI and three I2C ports, three CAN buses, USB, and audio through the Audio library (Lessons 6 and 7).</li><li><strong>It can sense too.</strong> 18 analog inputs turn 0 to 3.3 V into numbers (Lesson 5).</li></ul><p>Its weak spots are electrical. No pin survives more than 3.3 V, a pin should give no more than 4 mA, and PJRC's board page lists no analog output: the Teensy 4.1 has no DAC. Lesson 4 gets round that with PWM and two filters.</p><h3 id="the-detective-sds804x-hd">The detective: SDS804X HD</h3><p>The scope draws voltage against time, on four channels at once. Its weak spots are its bandwidth, its sample rate and its earthed ground clip (next chapter). Its talents:</p><ul><li><strong>It is fast too.</strong> 2 GSa/s with one channel on: a sample every 0.5 ns. Its bandwidth is 70 MHz, which sets the fastest edge it can show at about 5 ns.</li><li><strong>It has sharp eyes and a long memory.</strong> 12 bits, 4096 levels from top to bottom of the screen; 50 Mpts in one capture, and up to 80,000 earlier captures in History.</li><li><strong>It is patient.</strong> Its triggers can wait for one odd pulse among millions and show only that one (Lesson 3).</li><li><strong>It can read.</strong> It decodes UART, SPI, I2C, CAN and LIN into bytes (Lesson 6), and its FFT splits a sound into notes (Lesson 7).</li></ul></section>
+<section class="chapter" id="safety-for-two-instruments"><h2>Safety for two instruments</h2><p>Nothing in this course is dangerous to you: the highest voltage on the bench is the 5 V of the USB cable. It is the Teensy and the circuit that need protecting.</p><ul><li><strong>The probe ground is mains earth.</strong> The ground clip of every probe is joined to the earth pin of the scope's mains plug, and through your Mac's charger the Teensy's GND is usually earthed too. Clip the ground to the GND test point and to <strong>nothing else</strong>. A ground clip on 3.3V, or on any signal, is a short circuit through earth. <a href="../sds804x-hd/sds804x-hd-course.html#the-probe-ground-is-mains-earth">Oscilloscope course: the probe ground is mains earth</a> explains it with a drawing.</li><li><strong>All ground clips are the same node.</strong> With four probes you have four ground clips. Put all of them on GND wires, or leave the spare ones unclipped and tucked away from the board, where they cannot touch a pin.</li><li><strong>3.3 V only.</strong> No pin of the Teensy is 5 V tolerant, analog pins included. Nothing in the playground is connected to VIN or to 5 V. Do not add anything that is.</li><li><strong>4 mA per pin.</strong> Every resistor value here keeps the pin current below that. Do not replace a resistor with a wire "to see what happens".</li><li><strong>Unplug USB before you change wiring.</strong> Wire GND first.</li><li><strong>Probe wires, not pins.</strong> Hook the probe onto the free end of a jumper wire. A probe tip slipping between two header pins is the usual way to short them.</li><li><strong>No mains, no 12 V.</strong> There is no power supply in this course other than USB. Never probe mains with this scope and these probes.</li></ul><aside class="callout warn"><p><strong>Warning:</strong> If the Teensy disappears from the Mac's port list the moment you attach a ground clip, the clip is on something that is not GND. Remove it at once and look again.</p></aside></section>
+<section class="chapter" id="everything-you-need-for-all-lessons"><h2>Everything you need for all lessons</h2><p>Numbers in brackets are the lessons that use each item.</p><h3 id="instruments">Instruments</h3><ul class="tasks"><li class="task"><span class="box"></span>Teensy 4.1 with headers soldered, on a full-size breadboard, with its USB data cable (0 to 8)</li><li class="task"><span class="box"></span>Siglent SDS804X HD with its four PB470 probes, compensated, and the probe ground springs (0 to 8)</li><li class="task"><span class="box"></span>A Mac with Arduino IDE 2 and Teensyduino, as set up in <a href="../teensy41/teensy41-course.html#exercise-02-install-arduino-ide-2-and-teensyduino">Teensy Exercise 0.2</a> (0 to 8)</li><li class="task"><span class="box"></span>A USB stick formatted as FAT32, for screenshots of your best catches (optional, 0 to 8)</li></ul><h3 id="parts">Parts</h3><p>All of these are in the kit lists of the Teensy and oscilloscope courses.</p><ul class="tasks"><li class="task"><span class="box"></span>Resistors: 10 kΩ × 2, 2.2 kΩ × 1, 1 kΩ × 2, 470 Ω × 1 (0)</li><li class="task"><span class="box"></span>Capacitors: 4.7 nF × 3, film or C0G ceramic (0)</li><li class="task"><span class="box"></span>A red or green 5 mm LED (0)</li><li class="task"><span class="box"></span>A 6 × 6 mm tactile pushbutton (0)</li><li class="task"><span class="box"></span>Jumper wires: about 20 male-male, in several colours (0)</li><li class="task"><span class="box"></span>Optional: powered speakers, a 10 µF capacitor and a 3.5 mm jack, wired as in <a href="../teensy41/teensy41-course.html#lesson-5-sound">Teensy Lesson 5</a>, to hear Lesson 7 as well as see it (7)</li></ul><p>If you have no 1 kΩ resistors, any two equal resistors from 470 Ω to 2.2 kΩ work for the MIX node.</p><h3 id="software-free">Software (free)</h3><ul><li>Arduino IDE 2 with Teensyduino. Leave <strong>Tools ▸ USB Type</strong> at <strong>Serial</strong> and <strong>Tools ▸ CPU Speed</strong> at <strong>600 MHz</strong> for the whole course.</li><li>The Audio library for Lesson 7 is installed with Teensyduino; there is nothing to add.</li><li>Every sketch printed in this course is also a ready-made file in <a href="sketches/"><code>sketches/</code></a>, one folder per sketch: open the <code>.ino</code> file in Arduino IDE instead of typing it in.</li></ul></section>
+<section class="chapter" id="lesson-0-build-the-playground"><h2>Lesson 0: Build the playground</h2><p class="goal"><strong>Goal:</strong> build the one circuit that every game uses, and see the first signal. <strong>Time:</strong> 1 hour. <strong>Pass:</strong> the lamp beats once a second, and from <strong>Default</strong> you can show the signal on FAST and read its frequency and duty cycle without Auto Setup: 1 kHz and 25 %.</p><figure><img src="diagrams/02-playground.svg" alt="The playground wiring and its test points"><figcaption>The playground. Pins on the left, parts in the middle, and on the right the test points where probes go. The sketches name the same pins.</figcaption></figure><h3 id="exercise-01-wire-it">Exercise 0.1: Wire it</h3><ol><li>Unplug the Teensy's USB cable.</li><li>Run a jumper from a Teensy GND pin to the breadboard's ground rail. Put two more jumpers into the ground rail with their far ends free: these are the <strong>GND</strong> test points for the ground clips.</li><li>Pin 2 → 10 kΩ → a free row. From that row, 4.7 nF to the ground rail. This row is test point <strong>X</strong>.</li><li>Pin 3 → 10 kΩ → another free row. From that row, 4.7 nF to the ground rail. This is <strong>Y</strong>.</li><li>Run a jumper from row X to pin 14 (A0).</li><li>Wire the pushbutton between pin 4 and the ground rail.</li><li>Pin 5 → 470 Ω → the LED's long leg; the LED's short leg to the ground rail.</li><li>Pin 8 → 1 kΩ → a free row. Pin 9 → 1 kΩ → the same row. This row is <strong>MIX</strong>.</li><li>Pin 12 → 2.2 kΩ → a free row. From that row, 4.7 nF to the ground rail. This is <strong>SND</strong>.</li><li>Put a jumper wire with a free end into each of these: the rows of pins 1, 4, 5, 6, 10, 11 and 13, and the rows X, Y, MIX and SND. Use one colour for signals and another for GND if you can.</li><li>Label the free ends with small flags of tape: UART, BTN, LAMP, FAST, CS, MOSI, SCK, X, Y, MIX, SND.</li></ol><p><strong>Test:</strong> before plugging in, check with the multimeter's beeper: no beep between 3.3V and GND, none between VIN and GND, and none between any two neighbouring test wires.</p><aside class="callout note"><p><strong>Note:</strong> The orange LED on the Teensy is on pin 13, which is also SCK. It will flicker in Lesson 6. That is normal.</p></aside><h3 id="exercise-02-hello-wave">Exercise 0.2: Hello, wave</h3><div class="code"><div class="code-label">hello_wave.ino</div><pre><code>// First trace: a 1 kHz, 25 % PWM on pin 6 and a slow heartbeat on the lamp (pin 5).
+const int FAST_PIN = 6, LAMP_PIN = 5;
+
+void setup() {
+  pinMode(LAMP_PIN, OUTPUT);
+  analogWriteFrequency(FAST_PIN, 1000);   // 1 kHz
+  analogWrite(FAST_PIN, 64);              // 64 of 256 = 25 % duty
+  Serial.begin(9600);
+  while (!Serial &amp;&amp; millis() &lt; 4000) { }
+  if (CrashReport) Serial.print(CrashReport);
+  Serial.println("Playground ready: 1 kHz, 25 % on pin 6. Find me!");
+}
+
+void loop() {
+  digitalWriteFast(LAMP_PIN, HIGH);       // heartbeat: 100 ms on, 900 ms off
+  delay(100);
+  digitalWriteFast(LAMP_PIN, LOW);
+  delay(900);
+}</code></pre></div><ol><li>Plug in the USB cable and upload the sketch.</li><li>Open the Serial Monitor. It prints <code>Playground ready: 1 kHz, 25 % on pin 6. Find me!</code> and the lamp flashes once a second.</li><li>On the scope, press <strong>Default</strong>.</li><li>Connect the CH1 probe, switch on 10×. Clip its ground lead to a GND test wire and hook its tip onto the FAST wire.</li><li>Check that the C1 descriptor box says 10X for the probe.</li><li>Set 1 V/div with the vertical <strong>scale</strong> knob and 200 µs/div with the horizontal <strong>scale</strong> knob.</li><li>Push the trigger <strong>level</strong> knob. The level jumps to the middle of the signal and the trace stands still.</li><li>Count against the grid. One cycle is 5 divisions wide: 5 × 200 µs = 1 ms, so 1 kHz. The high part is 1.25 divisions: a quarter of the cycle, so 25 %.</li><li>Press <strong>Measure</strong> and add Frequency and +Duty Cycle for C1. Compare with your count.</li></ol><p><strong>Test:</strong> the scope's Frequency reads 1.000 kHz and +Duty Cycle 25 %, and you got there without <strong>Auto Setup</strong>.</p><p><strong>Teensy shows off:</strong> two lines of code, <code>analogWriteFrequency()</code> and <code>analogWrite()</code>, and a hardware timer makes this signal for ever, while <code>loop()</code> is busy blinking the lamp with <code>delay()</code>.</p><p><strong>Scope shows off:</strong> it measured a frequency to four digits before you finished counting divisions.</p><h3 id="exercise-03-the-heartbeat">Exercise 0.3: The heartbeat</h3><ol><li>Move the CH1 probe tip to the LAMP wire.</li><li>Set 200 ms/div. The trace now crawls across the screen: at slow timebases the scope draws the signal as it arrives.</li><li>Read the pulse: 100 ms high, once a second.</li><li>Press <strong>Roll</strong>. The trace now scrolls like a chart recorder. Press <strong>Roll</strong> again to leave.</li></ol><p><strong>Test:</strong> you can see each flash of the lamp as a pulse, at the moment it happens.</p></section>
+<section class="chapter" id="lesson-1-speed-trap"><h2>Lesson 1: Speed trap</h2><p class="goal"><strong>Goal:</strong> find the speed limits of both players. <strong>Time:</strong> 1 hour. <strong>Pass:</strong> you have a table of what the square wave looked like from 1 MHz upwards, and you can explain why it turned into a sine.</p><p><strong>Teensy shows off:</strong> square waves at tens of megahertz from a timer, and a loop that toggles a pin every few nanoseconds.</p><p><strong>Scope shows off:</strong> 2 GSa/s, a 7-digit frequency counter, and an honest view of its own limit.</p><h3 id="why-the-scope-has-a-speed-limit">Why the scope has a speed limit</h3><p>A square wave is a sum of sine waves: one at its own frequency, the fundamental, plus odd harmonics at 3, 5, 7 … times that frequency. The harmonics make the corners sharp. The scope's bandwidth is 70 MHz: sine waves near that frequency are shown too small, and those far above it hardly at all. So the faster the square wave, the fewer of its harmonics get through, and the rounder it looks.</p><figure><img src="diagrams/03-speed-trap.svg" alt="A square wave on a 70 MHz scope at 1, 10 and 37.5 MHz"><figcaption>The same square wave at three frequencies, as a 70 MHz scope draws it. The signal at the pin did not change shape; the scope ran out of harmonics.</figcaption></figure><p>The Teensy has a limit as well. Its PWM timers count a 150 MHz clock. A 1 MHz PWM has 150 counts in each cycle; a 15 MHz PWM has only 10, so the duty cycle moves in steps of 10 %; and the fastest PWM possible has 2 counts, which gives 75 MHz. The sketch prints the count for every frequency you ask for.</p><h3 id="exercise-11-the-sketch">Exercise 1.1: The sketch</h3><div class="code long"><div class="code-label">speed_trap.ino</div><pre><code>// Speed trap: a 50 % square wave on pin 6 at any frequency you type, or flat out.
+// Serial Monitor: type a frequency in Hz (for example 1000000), or t for the fastest
+// loop the processor can run.
+const int FAST_PIN = 6;
+
+void setPwm(float hz) {
+  if (hz &lt; 1000) hz = 1000;
+  if (hz &gt; 75000000) hz = 75000000;
+  uint32_t counts = (uint32_t)((float)F_BUS_ACTUAL / hz + 0.5f);   // timer counts per cycle
+  if (counts &lt; 2) counts = 2;
+  analogWriteFrequency(FAST_PIN, hz);
+  analogWrite(FAST_PIN, 128);                                      // 128 of 256 = 50 %
+  Serial.printf("PWM: %.0f Hz from %lu timer counts per cycle (asked for %.0f Hz)\n",
+                (float)F_BUS_ACTUAL / counts, counts, hz);
+  if (counts &lt; 20) Serial.println("  Few counts: the duty cycle is no longer exactly 50 %.");
+}
+
+void flatOut() {
+  Serial.println("Flat out: digitalWriteFast() in a loop. Send anything to stop.");
+  pinMode(FAST_PIN, OUTPUT);
+  while (!Serial.available()) {
+    for (int i = 0; i &lt; 100000; i++) {
+      digitalWriteFast(FAST_PIN, HIGH);
+      digitalWriteFast(FAST_PIN, LOW);
+    }
+  }
+  while (Serial.available()) Serial.read();
+  setPwm(1000000);
+}
+
+void setup() {
+  Serial.begin(9600);
+  while (!Serial &amp;&amp; millis() &lt; 4000) { }
+  Serial.printf("CPU %lu MHz, timer clock %lu MHz\n",
+                F_CPU_ACTUAL / 1000000, F_BUS_ACTUAL / 1000000);
+  setPwm(1000000);
+}
+
+void loop() {
+  if (!Serial.available()) return;
+  if (Serial.peek() == 't') {
+    while (Serial.available()) Serial.read();
+    flatOut();
+    return;
+  }
+  float hz = Serial.parseFloat();
+  while (Serial.available()) Serial.read();
+  if (hz &gt; 0) setPwm(hz);
+}</code></pre></div><ol><li>Upload the sketch and open the Serial Monitor. It prints the CPU and timer clocks and starts at 1 MHz.</li><li>On the scope, press <strong>Default</strong> and switch off every channel except CH1. With one channel on, the scope samples at 2 GSa/s.</li><li>Pull the hook tip off the CH1 probe and fit a ground spring onto the bare tip.</li><li>Hold the probe so that the tip touches the FAST wire's metal end and the spring touches a GND wire's end. Lay the two wire ends side by side on the bench to make that easy.</li></ol><aside class="callout tip"><p><strong>Tip:</strong> The ground spring matters here. With the normal ground lead, fast edges ring, and you would be measuring the lead instead of the signal. <a href="../sds804x-hd/sds804x-hd-course.html#exercise-52-the-long-ground-lead">Oscilloscope Exercise 5.2</a> shows the difference.</p></aside><h3 id="exercise-12-from-square-to-sine">Exercise 1.2: From square to sine</h3><ol><li>Set 1 V/div and 200 ns/div. Push the trigger <strong>level</strong> knob. You see two cycles of a clean 1 MHz square wave.</li><li>In <strong>Measure</strong>, add Frequency, Pk-Pk and Rise time for C1.</li><li>Write the three values in the first row of a table in your log.</li><li>Set 2 ns/div and look at one rising edge. The rise time reads about 5 ns. That is the scope's own rise time, 0.35 ÷ 70 MHz; the pin's edge is faster.</li><li>Type <code>10000000</code> in the Serial Monitor: 10 MHz. Set 20 ns/div. Write down the three values and one word for the shape.</li><li>Repeat with <code>25000000</code> at 10 ns/div.</li><li>Repeat with <code>37500000</code> at 5 ns/div.</li><li>Repeat with <code>75000000</code> at 2 ns/div. This is the Teensy's last step, and it is past the scope's bandwidth.</li></ol><p><strong>Test:</strong> your table has five rows. Mark the row where the top of the wave stopped being flat. Its third harmonic is the first that no longer fits into 70 MHz: check that with a multiplication.</p><aside class="callout note"><p><strong>Note:</strong> Write down what you see, not what you expect. At the top frequencies the pin, the breadboard, the probe and the scope are all near their limits, and this course could not be checked on your exact bench. The shape is the lesson; the exact voltages are not.</p></aside><h3 id="exercise-13-two-clocks-compared">Exercise 1.3: Two clocks compared</h3><p>The Teensy takes its time from a crystal, and so does the scope. Let them check each other.</p><ol><li>Type <code>1000000</code> for 1 MHz again and set 200 ns/div.</li><li>Open Analysis &gt; Counter and switch the counter on, with C1 as its source. It counts the trigger events in hardware and shows the frequency to 7 digits.</li><li>Write down the reading. The difference from 1,000,000 Hz, divided by 1,000,000, is the disagreement between the two crystals in parts per million (ppm).</li><li>Warm the Teensy's processor with a fingertip for half a minute and watch the last digits.</li></ol><p><strong>Test:</strong> the disagreement is in your log, in ppm. The scope's timebase is specified to 25 ppm; a few tens of ppm between two ordinary crystals is normal. This course found no tolerance figure for the Teensy's crystal, so it cannot tell you which of the two is right.</p><h3 id="exercise-14-flat-out">Exercise 1.4: Flat out</h3><ol><li>Type <code>t</code>. The sketch now toggles the pin in a bare loop with <code>digitalWriteFast()</code>.</li><li>Set 5 ns/div. Measure the Frequency.</li><li>Compare it with the nanoseconds per pulse that <code>toggle_speed.ino</code> printed in <a href="../teensy41/teensy41-course.html#exercise-16-how-fast-is-a-pin">Teensy Exercise 1.6</a>, if you did that exercise.</li><li>Set 100 µs/div and watch for a while. Now and then the square wave has a gap: an interrupt (USB, the millisecond tick) took the processor away for a moment. A timer-made PWM has no such gaps.</li><li>Send any character to stop.</li><li>Switch on CH2, CH3 and CH4, and read the sample rate in the timebase descriptor box. It has fallen to 500 MSa/s: one sample every 2 ns. Switch them off again and watch it return to 2 GSa/s.</li></ol><p><strong>Test:</strong> you can name one limit of each player. The Teensy: 2 timer counts per cycle, 75 MHz. The scope: 70 MHz of bandwidth, and a sample rate that is shared between the channels.</p></section>
+<section class="chapter" id="lesson-2-reaction-duel"><h2>Lesson 2: Reaction duel</h2><p class="goal"><strong>Goal:</strong> catch single events on several channels and measure the time between them. <strong>Time:</strong> 1 hour. <strong>Pass:</strong> your reaction time measured by the scope agrees with the Teensy's number within 1 ms; the Teensy's own reaction time is in your log.</p><p><strong>Teensy shows off:</strong> it times you to the microsecond, and reacts to your press from an interrupt faster than you can blink. Much faster.</p><p><strong>Scope shows off:</strong> Single and Normal mode, three channels on one time axis, and a delay measurement from one channel to another.</p><figure><img src="diagrams/04-reaction.svg" alt="The reaction duel on three scope channels"><figcaption>One round of the duel. The lamp edge triggers the scope; the button edge ends your reaction time; the echo on FAST is the Teensy's answer to the button.</figcaption></figure><h3 id="exercise-21-play">Exercise 2.1: Play</h3><div class="code long"><div class="code-label">reaction_duel.ino</div><pre><code>// Reaction duel: the lamp (pin 5) lights after a random wait; press the button (pin 4).
+// The Teensy answers the press from an interrupt by raising pin 6: its own reaction.
+const int BUTTON_PIN = 4, LAMP_PIN = 5, ECHO_PIN = 6;
+
+volatile bool armed = false;        // true while the lamp is on
+volatile bool pressed = false;
+volatile uint32_t reactionMicros = 0;
+elapsedMicros sinceLamp;
+uint32_t best = 0;
+
+void onPress() {
+  if (pressed) return;              // ignore the bounces after the first edge
+  pressed = true;
+  if (armed) {
+    digitalWriteFast(ECHO_PIN, HIGH);
+    reactionMicros = sinceLamp;
+  }
+}
+
+void setup() {
+  pinMode(BUTTON_PIN, INPUT_PULLUP);
+  pinMode(LAMP_PIN, OUTPUT);
+  pinMode(ECHO_PIN, OUTPUT);
+  attachInterrupt(digitalPinToInterrupt(BUTTON_PIN), onPress, FALLING);
+  Serial.begin(9600);
+  while (!Serial &amp;&amp; millis() &lt; 4000) { }
+  randomSeed(micros());
+  Serial.println("Reaction duel. Press the button when the lamp lights.");
+}
+
+void loop() {
+  while (digitalReadFast(BUTTON_PIN) == LOW) { }   // wait for a released button
+  delay(50);
+  pressed = false;
+  Serial.println("Wait for it...");
+
+  elapsedMillis waited;
+  uint32_t wait = random(2000, 6000);
+  while (waited &lt; wait &amp;&amp; !pressed) { }
+  if (pressed) {
+    Serial.println("Too early! No points.");
+    delay(1000);
+    return;
+  }
+
+  noInterrupts();
+  sinceLamp = 0;
+  armed = true;
+  digitalWriteFast(LAMP_PIN, HIGH);
+  interrupts();
+  while (!pressed &amp;&amp; sinceLamp &lt; 3000000) { }
+  armed = false;
+
+  if (!pressed) {
+    Serial.println("Asleep? Nothing within 3 s.");
+  } else {
+    if (best == 0 || reactionMicros &lt; best) best = reactionMicros;
+    Serial.printf("You: %.1f ms (best %.1f ms)\n", reactionMicros / 1000.0, best / 1000.0);
+  }
+  delay(1000);                      // keep the lamp and the echo up for the scope
+  digitalWriteFast(LAMP_PIN, LOW);
+  digitalWriteFast(ECHO_PIN, LOW);
+}</code></pre></div><ol><li>Upload the sketch and open the Serial Monitor.</li><li>Wait for the lamp, then press the button as fast as you can. The Teensy prints your time. Press too early and it says so.</li><li>Play ten rounds and write down your best time.</li></ol><p><code>elapsedMicros</code> counts microseconds by itself. The button is not read in <code>loop()</code>: <code>attachInterrupt()</code> makes the processor drop everything and run <code>onPress()</code> the moment pin 4 falls. That function raises pin 6, the echo, and stores the time.</p><h3 id="exercise-22-the-scope-keeps-score">Exercise 2.2: The scope keeps score</h3><ol><li>Press <strong>Default</strong>. Fit the hook tips. CH1 on LAMP, CH2 on BTN, CH3 on FAST, each ground clip on a GND wire.</li><li>Switch on CH1, CH2 and CH3, all at 2 V/div. With the <strong>position</strong> knobs, put CH1 in the top third of the screen, CH2 in the middle and CH3 at the bottom.</li><li>Set 50 ms/div.</li><li>Press the trigger <strong>Setup</strong> key. Set Type: Edge, Source: C1, Slope: Rising. Push the <strong>level</strong> knob for 50 %.</li><li>Turn the horizontal <strong>position</strong> knob until the trigger point is one division from the left edge. Now nine divisions, 450 ms, lie after the lamp edge.</li><li>Press <strong>Normal</strong>. The scope shows a new picture each time the lamp lights and keeps it until the next.</li><li>Play a round. Lamp, button and echo appear, as in the drawing.</li><li>Press <strong>Cursors</strong> and choose the X cursors. Put X1 on the lamp's rising edge and X2 on the button's first falling edge. ΔX is your reaction time.</li><li>Compare ΔX with the time in the Serial Monitor.</li></ol><p><strong>Test:</strong> the two numbers agree within 1 ms. Two instruments that share nothing but a ground wire measured the same event.</p><aside class="callout tip"><p><strong>Tip:</strong> After a few rounds press <strong>Run/Stop</strong>, open Analysis &gt; History and switch its list on. Every round is still there, with a time label. Step back to your best one.</p></aside><h3 id="exercise-23-the-teensys-turn">Exercise 2.3: The Teensy's turn</h3><p>How long does the Teensy take from your press to its echo?</p><ol><li>Set the trigger to Source: C2, Slope: Falling. Push the <strong>level</strong> knob.</li><li>Set 100 ns/div and push the horizontal <strong>position</strong> knob to centre the trigger point.</li><li>Switch off CH1: fewer channels, more samples per second.</li><li>Play a round. The button's falling edge is at the centre, and the echo rises shortly after it.</li><li>Press <strong>Measure</strong>. Among the delay measurements, set Source A to C2 and Source B to C3, and add FFFR: the time from the first falling edge of A to the first rising edge of B.</li><li>Switch on Statistics and play ten rounds. Write down the minimum, mean and maximum.</li><li>Divide your best reaction time by the Teensy's mean.</li></ol><p><strong>Test:</strong> your log has the Teensy's reaction time and its spread, and the ratio. Expect the Teensy to win by a factor of several hundred thousand or more.</p><p>The spread is real: sometimes the processor is in the middle of another interrupt when you press. <a href="../sds804x-hd/sds804x-hd-course.html#exercise-34-interrupt-latency">Oscilloscope Exercise 3.4</a> measures the same thing on the ESP32; compare the two boards if you have both.</p><h3 id="exercise-24-the-bounce-in-your-press">Exercise 2.4: The bounce in your press</h3><ol><li>Keep the trigger on C2, falling. Set 200 µs/div and move the trigger point two divisions from the left.</li><li>Play a few rounds and look at CH2 only. Many presses show the button bouncing between high and low before it settles.</li><li>Look at CH3: the echo rises once. <code>onPress()</code> ignores every edge after the first.</li></ol><p><strong>Test:</strong> you have seen at least one press with bounce. <a href="../teensy41/teensy41-course.html#exercise-12-read-a-button-and-meet-bounce">Teensy Exercise 1.2</a> counts these bounces in software; here you see them.</p></section>
+<section class="chapter" id="lesson-3-hide-and-seek"><h2>Lesson 3: Hide and seek</h2><p class="goal"><strong>Goal:</strong> find rare faults with triggers that describe them. <strong>Time:</strong> 1.5 hours. <strong>Pass:</strong> in all three rounds you found what was hidden and how often it comes, before the reveal.</p><p><strong>Teensy shows off:</strong> one odd pulse among thousands of good ones, placed exactly, down to a few hundred nanoseconds wide.</p><p><strong>Scope shows off:</strong> triggers that ignore the good pulses and wait for the odd one, History to look back, and Search to mark every find in a long capture.</p><figure><img src="diagrams/05-hide-seek.svg" alt="Three things hidden in a pulse train and the trigger that finds each"><figcaption>The three hiding places. An Edge trigger shows all pulses on top of each other, and the odd one flashes by too quickly to see. The cure is always the same: say what makes it different, and trigger on that.</figcaption></figure><h3 id="exercise-31-the-pulse-train">Exercise 3.1: The pulse train</h3><div class="code long"><div class="code-label">hide_and_seek.ino</div><pre><code>// Hide and seek: a 10 kHz pulse train on the MIX node (pins 8 and 9 through 1 kOhm each).
+// Now and then one pulse is different. Serial Monitor:
+//   1  hide a short pulse      2  hide a missing pulse      3  hide a half-height pulse
+//   r  reveal what was hidden
+const int PIN_A = 8, PIN_B = 9;
+IntervalTimer pulseTimer;
+
+volatile int hideMode = 1;          // 1 short, 2 missing, 3 runt
+volatile uint32_t every = 5000;     // every Nth pulse is the odd one
+volatile uint32_t shortNs = 500;
+volatile uint32_t pulseCount = 0;
+
+void pulse() {                      // called every 100 us
+  bool odd = (++pulseCount % every) == 0;
+  if (odd &amp;&amp; hideMode == 2) return;                 // missing: do nothing
+  digitalWriteFast(PIN_A, HIGH);
+  if (!(odd &amp;&amp; hideMode == 3)) digitalWriteFast(PIN_B, HIGH);   // runt: only one pin
+  if (odd &amp;&amp; hideMode == 1) delayNanoseconds(shortNs);
+  else delayMicroseconds(10);
+  digitalWriteFast(PIN_A, LOW);
+  digitalWriteFast(PIN_B, LOW);
+}
+
+void hide(int mode) {
+  noInterrupts();
+  hideMode = mode;
+  every = random(2000, 20001);                      // 0.2 s to 2 s apart
+  shortNs = 100 * random(2, 21);                    // 200 ns to 2000 ns
+  pulseCount = 0;
+  interrupts();
+  Serial.printf("Round %d: something is hidden. Find it, then send r.\n", mode);
+}
+
+void reveal() {
+  const char *what[] = { "", "a short pulse", "a missing pulse", "a half-height pulse" };
+  Serial.printf("Hidden: %s, once every %.1f ms.\n", what[hideMode], every * 0.1);
+  if (hideMode == 1) Serial.printf("I asked for %lu ns; the scope knows better.\n", shortNs);
+}
+
+void setup() {
+  pinMode(PIN_A, OUTPUT);
+  pinMode(PIN_B, OUTPUT);
+  Serial.begin(9600);
+  while (!Serial &amp;&amp; millis() &lt; 4000) { }
+  randomSeed(micros());
+  pulseTimer.begin(pulse, 100);
+  Serial.println("Hide and seek. Send 1, 2 or 3 to hide something, r to reveal.");
+  hide(1);
+}
+
+void loop() {
+  if (!Serial.available()) return;
+  char c = Serial.read();
+  if (c &gt;= '1' &amp;&amp; c &lt;= '3') { randomSeed(micros()); hide(c - '0'); }
+  if (c == 'r') reveal();
+}</code></pre></div><ol><li>Upload the sketch. It starts round 1.</li><li>Press <strong>Default</strong>. CH1 on MIX with the hook tip, ground clip on GND. Only CH1 on.</li><li>Set 1 V/div and 20 µs/div. Push the trigger <strong>level</strong> knob.</li><li>You see 3.3 V pulses, 10 µs wide, every 100 µs. Measure +Width and Period to confirm.</li><li>Watch for a minute. Somewhere in there is a pulse that is too short. You will not see it.</li></ol><p>Pins 8 and 9 each drive the MIX row through 1 kΩ. When both are high, MIX is at 3.3 V; both low, 0 V; one high and one low, half way: 1.65 V. That is how round 3 makes a half-height pulse.</p><h3 id="exercise-32-round-1-the-short-pulse">Exercise 3.2: Round 1, the short pulse</h3><ol><li>Press the trigger <strong>Setup</strong> key. Set Type: Pulse, Source: C1, Polarity: Positive.</li><li>Set Limit Range to less than a time value (&lt;=) and the time to 5 µs.</li><li>Press <strong>Normal</strong>. Set 500 ns/div.</li><li>The picture now changes only now and then, and every picture shows a narrow pulse.</li><li>In <strong>Measure</strong>, add +Width. Write it on the score sheet.</li><li>Let the scope collect ten or more pictures, then press <strong>Run/Stop</strong>.</li><li>Open Analysis &gt; History and switch its list on. Each frame has a time label. The difference between two neighbouring frames is how often the short pulse comes. Write it on the score sheet.</li><li>Send <code>r</code>. Compare.</li></ol><p><strong>Test:</strong> your rate agrees with the reveal within a few percent. Your width will be a little <em>longer</em> than the number the Teensy asked for: <code>delayNanoseconds()</code> cannot count the time the pin writes themselves take. The scope's number is the true one. The detective knows the crime better than the culprit does.</p><h3 id="exercise-33-round-2-the-missing-pulse">Exercise 3.3: Round 2, the missing pulse</h3><p>A missing pulse has no shape to trigger on. What is different is the gap: 200 µs from one rising edge to the next, where it should be 100 µs.</p><ol><li>Send <code>2</code>. Switch History off and press <strong>Run/Stop</strong> to run again.</li><li>Set the trigger Type to Interval, Source: C1, Slope: Rising.</li><li>Set Limit Range to greater than a time value (&gt;=) and the time to 150 µs.</li><li>Set 50 µs/div. Each picture shows the hole in the train.</li><li>Now find the rate another way. Set 200 ms/div, so the screen holds 2 s, and press <strong>Single</strong>.</li><li>Check the sample rate in the timebase box: it must still be several megasamples per second, or the 10 µs pulses fall between the samples.</li><li>Open Analysis &gt; Search and switch it on. Set the type to Interval, Slope: Rising, Limit Range greater than (&gt;=) 150 µs. Or use Copy from Trigger.</li><li>The scope marks every gap in the capture. Switch on the event list and read the time between two marks.</li><li>Write the rate on the score sheet, then send <code>r</code>.</li></ol><p><strong>Test:</strong> the rate agrees with the reveal. If Search finds nothing, capture again: at the slowest rates only one gap may fall inside 2 s, and you need two.</p><h3 id="exercise-34-round-3-the-half-height-pulse">Exercise 3.4: Round 3, the half-height pulse</h3><ol><li>Send <code>3</code>. Switch Search off, set 20 µs/div and press <strong>Normal</strong>.</li><li>Set the trigger Type to Runt, Source: C1, Polarity: Positive.</li><li>The Runt trigger has two levels. Turn the <strong>level</strong> knob to set one, push it to switch to the other. Set the lower level to about 0.8 V and the upper level to about 2.5 V.</li><li>If the trigger has a Limit Range for the runt's width, set it so that a 10 µs pulse qualifies, for example less than 20 µs.</li><li>Each picture shows a pulse that reaches 1.65 V and gives up.</li><li>Measure its height with the Y cursors.</li><li>Find the rate with History or Search, whichever you liked better. Search has a Runt type too.</li><li>Write height and rate on the score sheet, then send <code>r</code>.</li></ol><p><strong>Test:</strong> the height is half of the normal pulses within a few percent, and the rate agrees with the reveal.</p><aside class="callout note"><p><strong>Note:</strong> A runt on a real bus means two outputs are fighting over one wire, or a driver is too weak. The pulse-width trick of round 1 is the one you will use most: <a href="../sds804x-hd/sds804x-hd-course.html#exercise-33-pulse-width-trigger-find-the-glitch">oscilloscope Exercise 3.3</a> has another go at it.</p></aside></section>
+<section class="chapter" id="lesson-4-draw-on-the-scope"><h2>Lesson 4: Draw on the scope</h2><p class="goal"><strong>Goal:</strong> make analog voltages from digital pins, and plot one against the other. <strong>Time:</strong> 1.5 hours. <strong>Pass:</strong> a heart on the screen in XY mode, and the PWM ripple on X measured in millivolts.</p><p><strong>Teensy shows off:</strong> PWM fast enough to stand in for the analog output it does not have, and enough arithmetic speed to compute a heart with sines and cosines while you wait.</p><p><strong>Scope shows off:</strong> XY mode, and 12 bits of resolution to look at a few millivolts of ripple riding on a volt of signal.</p><h3 id="how-two-digital-pins-draw">How two digital pins draw</h3><p>A PWM pin is only ever at 0 V or 3.3 V, but its <em>average</em> is the duty cycle times 3.3 V. A resistor and a capacitor, an RC low-pass filter, keep the average and remove most of the switching. The filters on X and Y have a corner frequency of 1 / (2π × 10 kΩ × 4.7 nF) ≈ 3.4 kHz. The sketch runs the PWM at 585.9 kHz, 170 times above the corner, so little of it is left; and it changes the duty cycle 20,000 times a second to move the voltage along the picture.</p><figure><img src="diagrams/06-xy.svg" alt="Two signals against time and against each other in XY mode"><figcaption>Left, what the scope normally shows: X and Y against time. Right, XY mode: each sample becomes a dot at (C1, C2). A sine on X and the same sine a quarter of a cycle later on Y make a circle.</figcaption></figure><h3 id="exercise-41-two-sines">Exercise 4.1: Two sines</h3><div class="code long"><div class="code-label">xy_draw.ino</div><pre><code>// Draw on the scope: pins 2 and 3 make two voltages (PWM through RC filters) that the
+// scope plots against each other in XY mode. Serial Monitor:
+//   c circle   8 figure of eight   l Lissajous 3:2   h heart   q square   p park in the centre
+#include &lt;math.h&gt;
+const int X_PIN = 2, Y_PIN = 3;
+const int POINTS = 256;
+uint8_t xs[POINTS], ys[POINTS];
+volatile int point = 0;
+IntervalTimer drawTimer;
+
+void nextPoint() {                  // 20 000 points a second: 78 pictures a second
+  analogWrite(X_PIN, xs[point]);
+  analogWrite(Y_PIN, ys[point]);
+  point = (point + 1) % POINTS;
+}
+
+void shape(char which) {
+  for (int i = 0; i &lt; POINTS; i++) {
+    float t = 2 * M_PI * i / POINTS, x = 0, y = 0;   // -1 to 1; p leaves both at 0
+    if (which == 'c') { x = cosf(t); y = sinf(t); }
+    if (which == '8') { x = sinf(t); y = sinf(2 * t); }
+    if (which == 'l') { x = sinf(3 * t); y = sinf(2 * t); }
+    if (which == 'h') {
+      x = powf(sinf(t), 3);
+      y = (13 * cosf(t) - 5 * cosf(2 * t) - 2 * cosf(3 * t) - cosf(4 * t) + 2.5f) / 14.5f;
+    }
+    if (which == 'q') {
+      float s = 4.0f * i / POINTS;                   // four sides
+      if (s &lt; 1) { x = 2 * s - 1; y = -1; }
+      else if (s &lt; 2) { x = 1; y = 2 * (s - 1) - 1; }
+      else if (s &lt; 3) { x = 1 - 2 * (s - 2); y = 1; }
+      else { x = -1; y = 1 - 2 * (s - 3); }
+    }
+    noInterrupts();
+    xs[i] = 128 + 100 * x;                           // 0.36 V to 2.94 V
+    ys[i] = 128 + 100 * y;
+    interrupts();
+  }
+}
+
+void setup() {
+  analogWriteFrequency(X_PIN, 585937.5);             // 8-bit PWM at its ideal frequency;
+  analogWriteFrequency(Y_PIN, 585937.5);             // pins 2 and 3 share one timer
+  shape('c');
+  drawTimer.begin(nextPoint, 50);
+  Serial.begin(9600);
+  while (!Serial &amp;&amp; millis() &lt; 4000) { }
+  Serial.println("Draw: c circle, 8 figure of eight, l Lissajous, h heart, q square, p park");
+}
+
+void loop() {
+  if (!Serial.available()) return;
+  char c = Serial.read();
+  if (strchr("c8lhqp", c) &amp;&amp; c) { shape(c); Serial.printf("Drawing %c\n", c); }
+}</code></pre></div><ol><li>Upload the sketch. It starts with the circle.</li><li>Press <strong>Default</strong>. CH1 on X, CH2 on Y, ground clips on GND. XY mode uses C1 across and C2 up, so these two channels it must be.</li><li>Set both channels to 500 mV/div. Touch each channel's descriptor box and switch its bandwidth limit to 20 MHz.</li><li>Turn each <strong>position</strong> knob until the channel's 0 V marker is three divisions below the centre. The signals swing around 1.65 V, so they are now centred.</li><li>Set 2 ms/div and trigger on C1, rising.</li><li>You see two sine waves, the lower one a quarter of a cycle behind the upper.</li><li>Measure the Frequency of C1. One picture is 256 points at 20,000 points a second: 78.1 Hz.</li></ol><p><strong>Test:</strong> two clean sines at 78.1 Hz, each about 2.6 V from bottom to top.</p><h3 id="exercise-42-xy-mode">Exercise 4.2: XY mode</h3><ol><li>Touch Acquire &gt; Menu to open the Acquire dialog. Switch XY mode on.</li><li>A circle. If it is an ellipse, the two channels are not at the same V/div.</li><li>In the Serial Monitor send <code>8</code>, then <code>l</code> (a small L), then <code>h</code>, then <code>q</code>.</li><li>Take a screenshot of the heart. You have earned it.</li><li>Pull the jumper wire out of row Y while the heart is showing, and put it back. Without Y the picture collapses into a line: a drawing needs both.</li></ol><p><strong>Test:</strong> circle, figure of eight, Lissajous figure, heart and square, each recognisable.</p><h3 id="exercise-43-why-the-square-has-round-corners">Exercise 4.3: Why the square has round corners</h3><ol><li>Send <code>q</code> and look closely at the corners. They are rounded, and the sides may bow a little.</li><li>Switch XY mode off. At 2 ms/div, X is a slope up, a flat top, a slope down and a flat bottom, and each change of direction is smoothed.</li><li>That smoothing is the filter. Its time constant is 10 kΩ × 4.7 nF = 47 µs, about as long as one point of the picture lasts (50 µs). The voltage is always a little behind.</li><li>In the sketch, change <code>drawTimer.begin(nextPoint, 50)</code> to <code>drawTimer.begin(nextPoint, 400)</code> and upload.</li><li>Switch XY mode on and send <code>q</code>. The corners are sharp now, but the picture is redrawn only 10 times a second and flickers.</li></ol><p><strong>Test:</strong> you can state the trade-off in one sentence: a filter slow enough to hide the PWM also slows the drawing. Set the timer back to 50.</p><h3 id="exercise-44-what-is-left-of-the-pwm">Exercise 4.4: What is left of the PWM</h3><ol><li>Send <code>p</code>. Both outputs now park at the centre: a steady 50 % duty cycle. In XY mode the picture shrinks to a dot.</li><li>Switch XY mode off. Switch CH2 off.</li><li>Touch the C1 descriptor box and set the bandwidth limit back to Full.</li><li>Touch the offset value in the same box and type −1.65 V on the keypad. The trace sits on the centre line.</li><li>Set 20 mV/div and 1 µs/div.</li><li>The "steady" voltage is a small, fast triangle wave: the remains of the 585.9 kHz PWM. Measure its Pk-Pk and its Period.</li><li>Switch XY mode on again and look at the dot at 20 mV/div on both channels. It is a small smudge, for the same reason.</li></ol><p><strong>Test:</strong> the ripple's period is about 1.7 µs (1 ÷ 585.9 kHz), and its size, in millivolts, is in your log. That ripple is the price of making an analog voltage out of a digital pin; a slower filter makes it smaller and the drawing rounder.</p><aside class="callout tip"><p><strong>Tip:</strong> <a href="../sds804x-hd/sds804x-hd-course.html#exercise-42-filter-a-pwm-into-a-dc-level">Oscilloscope Exercise 4.2</a> does the same sum for a slow PWM, where the ripple is easy to see, and <a href="../teensy41/teensy41-course.html#exercise-24-fade-an-led-with-pwm">Teensy Exercise 2.4</a> explains PWM from the start.</p></aside></section>
+<section class="chapter" id="lesson-5-the-teensy-plays-oscilloscope"><h2>Lesson 5: The Teensy plays oscilloscope</h2><p class="goal"><strong>Goal:</strong> understand sampling by watching a bad oscilloscope next to a good one. <strong>Time:</strong> 1 hour. <strong>Pass:</strong> before the Teensy reports a false frequency, you have predicted it.</p><p><strong>Teensy shows off:</strong> it makes a sine, samples it with its own analog input, measures it and draws it, all at once.</p><p><strong>Scope shows off:</strong> the same measurement with 200,000 times the sample rate, and no lies.</p><p>Both instruments have a 12-bit analog-to-digital converter. The difference is speed and memory:</p><div class="table-wrap"><table><thead><tr><th></th><th>Teensy 4.1 in this sketch</th><th>SDS804X HD</th></tr></thead><tbody><tr><td>Sample rate</td><td>10 kSa/s</td><td>up to 2 GSa/s</td></tr><tr><td>Resolution</td><td>12 bit, of which about 10 are quiet</td><td>12 bit</td></tr><tr><td>Memory per capture</td><td>2000 samples</td><td>up to 50 Mpts</td></tr><tr><td>Input range</td><td>0 to 3.3 V, and no further</td><td>millivolts to hundreds of volts with a 10× probe</td></tr><tr><td>Screen</td><td>64 × 12 characters</td><td>1024 × 600 pixels</td></tr></tbody></table></div><p>The Teensy's converter can run much faster than 10 kSa/s. The sketch keeps it slow on purpose, so that the limit is easy to reach.</p><h3 id="exercise-51-two-opinions">Exercise 5.1: Two opinions</h3><div class="code long"><div class="code-label">tiny_scope.ino</div><pre><code>// The Teensy plays oscilloscope. Pin 2 makes a sine (PWM through the RC filter, node X);
+// pin 14 (A0) samples it 10 000 times a second, and the Serial Monitor shows the trace.
+// Type a frequency in Hz (10 to 15000) to change the sine.
+#include &lt;math.h&gt;
+const int X_PIN = 2;
+const int SAMPLES = 2000;                 // 0.2 s at 10 kSa/s
+const float SAMPLE_RATE = 10000.0;
+
+uint8_t sine[256];
+volatile uint32_t phase = 0, phaseStep = 0;
+volatile uint16_t samples[SAMPLES];
+volatile int sampleIndex = SAMPLES;       // SAMPLES = not capturing
+volatile int tick = 0;
+IntervalTimer timer;
+
+void onTick() {                           // 40 000 times a second
+  phase += phaseStep;
+  analogWrite(X_PIN, sine[phase &gt;&gt; 24]);
+  if (++tick &lt; 4) return;                 // every 4th tick: one ADC sample
+  tick = 0;
+  if (sampleIndex &lt; SAMPLES) samples[sampleIndex++] = analogRead(A0);
+}
+
+void setFrequency(float hz) {
+  phaseStep = (uint32_t)(hz * 4294967296.0 / 40000.0);
+  Serial.printf("\nSine: %.1f Hz\n", hz);
+}
+
+void setup() {
+  for (int i = 0; i &lt; 256; i++) sine[i] = 128 + 100 * sinf(2 * M_PI * i / 256);
+  analogWriteFrequency(X_PIN, 585937.5);
+  analogReadResolution(12);               // 0 to 4095
+  analogReadAveraging(1);                 // one conversion per sample: fast
+  Serial.begin(9600);
+  while (!Serial &amp;&amp; millis() &lt; 4000) { }
+  setFrequency(100);
+  timer.begin(onTick, 25);
+}
+
+void loop() {
+  if (Serial.available()) {
+    float hz = Serial.parseFloat();
+    while (Serial.available()) Serial.read();
+    if (hz &gt;= 10 &amp;&amp; hz &lt;= 15000) setFrequency(hz);
+  }
+
+  sampleIndex = 0;                        // start a capture and wait for it
+  while (sampleIndex &lt; SAMPLES) { }
+
+  int lo = 4095, hi = 0;
+  for (int i = 0; i &lt; SAMPLES; i++) {
+    lo = min(lo, (int)samples[i]);
+    hi = max(hi, (int)samples[i]);
+  }
+  int mid = (lo + hi) / 2, hyst = (hi - lo) / 8 + 1;
+
+  // Count rising crossings of the middle, with hysteresis; remember the first and last.
+  int crossings = 0, first = -1, last = -1;
+  bool below = samples[0] &lt; mid;
+  for (int i = 1; i &lt; SAMPLES; i++) {
+    if (below &amp;&amp; samples[i] &gt; mid + hyst) {
+      below = false;
+      if (first &lt; 0) first = i;
+      last = i;
+      crossings++;
+    } else if (!below &amp;&amp; samples[i] &lt; mid - hyst) below = true;
+  }
+
+  // Draw 64 columns by 12 rows, starting at the first crossing (the "trigger").
+  int start = (first &gt;= 0 &amp;&amp; first &lt; SAMPLES - 256) ? first : 0;
+  for (int row = 11; row &gt;= 0; row--) {
+    char line[65];
+    for (int col = 0; col &lt; 64; col++) {
+      int v = samples[start + col * 4];
+      line[col] = ((v - lo) * 12 / (hi - lo + 1) == row) ? '*' : ' ';
+    }
+    line[64] = 0;
+    Serial.println(line);
+  }
+  Serial.printf("Teensy scope: %.2f V peak to peak", (hi - lo) * 3.3 / 4095);
+  if (crossings &gt;= 2) Serial.printf(", %.1f Hz", (crossings - 1) * SAMPLE_RATE / (last - first));
+  Serial.println("   (25.6 ms across)");
+  delay(1500);
+}</code></pre></div><ol><li>Check that the jumper from row X to pin 14 (A0) is in place.</li><li>Upload the sketch and open the Serial Monitor. Make the window wide enough for 64 characters.</li><li>Every two seconds the Teensy prints a picture made of asterisks, and under it the peak-to-peak voltage and the frequency it measured: about 2.6 V and 100 Hz.</li><li>Press <strong>Default</strong>. CH1 on X, 500 mV/div, 0 V marker three divisions below the centre, bandwidth limit 20 MHz, 5 ms/div. Trigger on C1.</li><li>In <strong>Measure</strong>, add Frequency and Pk-Pk.</li><li>Compare the two instruments.</li></ol><p><strong>Test:</strong> both say 100 Hz, and their voltages agree within about 5 %. The Teensy's picture is rough, but it is the same sine.</p><h3 id="exercise-52-push-it">Exercise 5.2: Push it</h3><ol><li>Type <code>1000</code>. Both instruments say 1 kHz. The Teensy's picture now has only ten samples per cycle and looks ragged.</li><li>Type <code>3000</code>. The scope's amplitude has dropped: the RC filter on X is doing its job at 3 kHz. Both still agree on the frequency.</li><li>Now predict. The Teensy takes 10,000 samples a second. What will it report for a 9900 Hz sine? Write your guess in the log.</li><li>Type <code>9900</code>.</li><li>The scope shows a small 9.9 kHz sine. The Teensy reports about 100 Hz and draws a slow, smooth wave that does not exist.</li></ol><figure><img src="diagrams/07-alias.svg" alt="A 9 kHz sine sampled at 10 kSa/s looks like 1 kHz"><figcaption>Aliasing. When a signal is faster than half the sample rate, the samples still join up into a wave, but a slower, false one, at the difference between the signal and the sample rate.</figcaption></figure><ol start="6" style="counter-reset: step 5"><li>Type <code>9000</code>, then <code>7000</code>, then <code>5100</code>. Predict each answer first: 10,000 minus the frequency.</li><li>Type <code>10000</code>. Predict first. Every sample lands on the same point of the cycle.</li></ol><p><strong>Test:</strong> your predictions matched the Teensy's reports. Half the sample rate, here 5 kHz, is the Nyquist limit: below it the samples tell the truth, above it they lie, and nothing in the samples shows which.</p><h3 id="exercise-53-the-detective-can-be-fooled-too">Exercise 5.3: The detective can be fooled too</h3><p>The scope is not immune; its limit is just much further away, and it moves when you change the timebase.</p><ol><li>Keep <code>9900</code> running. On the scope, press <strong>Acquire</strong> and set the maximum memory depth to its smallest value.</li><li>Turn the timebase slower, one step at a time, and watch the sample rate in the timebase box.</li><li>When the sample rate falls below 19.8 kSa/s, twice the signal, the scope draws a slow false sine as well.</li><li>Set the memory depth back to its maximum.</li></ol><p><strong>Test:</strong> you made both instruments tell the same lie, and you know which number on the scope's screen to check before believing a trace: the sample rate. <a href="../sds804x-hd/sds804x-hd-course.html#exercise-24-make-an-alias-on-purpose">Oscilloscope Exercise 2.4</a> goes further, with Peak Detect.</p></section>
+<section class="chapter" id="lesson-6-secret-messages"><h2>Lesson 6: Secret messages</h2><p class="goal"><strong>Goal:</strong> read serial data with the scope: first by hand, then with the decoder. <strong>Time:</strong> 1.5 hours. <strong>Pass:</strong> both secret words and both speeds on your score sheet, correct, before the reveal.</p><p><strong>Teensy shows off:</strong> two of its many serial ports talking at once, at speeds it picks itself.</p><p><strong>Scope shows off:</strong> four channels, UART and SPI decoding, and triggering on a single letter.</p><figure><img src="diagrams/08-messages.svg" alt="The letter K as a UART frame and as an SPI byte"><figcaption>The same letter on the two buses of this lesson. Text travels as ASCII codes: K is 4B in hexadecimal. Card D has the alphabet.</figcaption></figure><h3 id="exercise-61-the-sketch">Exercise 6.1: The sketch</h3><div class="code long"><div class="code-label">secret_agent.ino</div><pre><code>// Secret messages: one word on Serial1 (pin 1) at a secret baud rate, another on SPI
+// (CS 10, MOSI 11, SCK 13) at a secret clock rate, ten times a second.
+// Serial Monitor: n for new secrets, r to reveal them.
+#include &lt;SPI.h&gt;
+const int CS_PIN = 10;
+const char *WORDS[] = { "PLATYPUS", "MARZIPAN", "BANJO", "KUMQUAT", "WOMBAT", "ZEPPELIN",
+                        "PICKLE", "TROMBONE", "GIRAFFE", "NOODLE", "WALRUS", "BISCUIT" };
+const uint32_t BAUDS[] = { 9600, 19200, 38400, 57600, 115200 };
+const uint32_t CLOCKS[] = { 250000, 500000, 1000000, 2000000 };
+
+const char *uartWord, *spiWord;
+uint32_t baud, spiClock;
+elapsedMillis sinceSend;
+
+void newSecrets() {
+  randomSeed(micros());
+  uartWord = WORDS[random(12)];
+  do { spiWord = WORDS[random(12)]; } while (spiWord == uartWord);
+  baud = BAUDS[random(5)];
+  spiClock = CLOCKS[random(4)];
+  Serial1.end();
+  Serial1.begin(baud);
+  Serial.println("New secrets on pin 1 (UART) and pins 10, 11, 13 (SPI). Send r to reveal.");
+}
+
+void setup() {
+  pinMode(CS_PIN, OUTPUT);
+  digitalWriteFast(CS_PIN, HIGH);
+  SPI.begin();
+  Serial.begin(9600);
+  while (!Serial &amp;&amp; millis() &lt; 4000) { }
+  newSecrets();
+}
+
+void loop() {
+  if (sinceSend &gt;= 100) {
+    sinceSend -= 100;
+    Serial1.print(uartWord);
+    SPI.beginTransaction(SPISettings(spiClock, MSBFIRST, SPI_MODE0));
+    digitalWriteFast(CS_PIN, LOW);
+    for (const char *p = spiWord; *p; p++) SPI.transfer(*p);
+    digitalWriteFast(CS_PIN, HIGH);
+    SPI.endTransaction();
+  }
+  if (Serial.available()) {
+    char c = Serial.read();
+    if (c == 'n') newSecrets();
+    if (c == 'r') Serial.printf("UART: %s at %lu baud. SPI: %s at %lu Hz.\n",
+                                uartWord, baud, spiWord, spiClock);
+  }
+}</code></pre></div><ol><li>Upload the sketch and open the Serial Monitor.</li><li>Press <strong>Default</strong>. Connect CH1 to UART, CH2 to SCK, CH3 to MOSI and CH4 to CS, with at least two ground clips on GND wires and the others tucked away.</li><li>Switch on all four channels at 2 V/div and spread them over the screen from top to bottom with the <strong>position</strong> knobs.</li></ol><h3 id="exercise-62-break-the-uart-by-hand">Exercise 6.2: Break the UART by hand</h3><p>A UART line rests high. Each byte starts with a low start bit, then eight data bits, lowest first, then a high stop bit. There is no clock wire: both ends must know the speed, the baud rate. You do not know it. But the narrowest pulse on the line is one bit long.</p><ol><li>Trigger: Edge, Source: C1, Slope: Falling, <strong>Normal</strong>. Set 500 µs/div.</li><li>Ten times a second a burst appears on CH1. Press <strong>Run/Stop</strong> to freeze one.</li><li>Press <strong>Zoom</strong> and zoom in on the burst until you can see single bits.</li><li>With the X cursors, measure the narrowest low or high pulse you can find.</li><li>The baud rate is 1 ÷ that time. Pick the nearest standard rate from Card D and write it on the score sheet.</li><li>Read the first byte by hand: after the start bit, eight bits, each one bit time wide, lowest bit first. Turn it into a letter with Card D.</li></ol><p><strong>Test:</strong> you have a baud rate and one letter without help from the decoder.</p><h3 id="exercise-63-let-the-scope-read">Exercise 6.3: Let the scope read</h3><ol><li>Leave Zoom. Press <strong>Run/Stop</strong> to run again.</li><li>Touch Analysis &gt; Decode. Choose Bus 1 and the protocol UART.</li><li>In the signal settings, set RX to C1 with a threshold of 1.6 V.</li><li>In the bus configuration, set your baud rate, Data Length 8, Parity Check None, 1 stop bit, idle level High, bit order LSB.</li><li>Switch the bus display and the result list on. The bytes appear under the trace and in the list.</li><li>If the scope shows hexadecimal codes, look in the decode dialog for a display format setting and choose ASCII; if you find none in your firmware, translate with Card D.</li><li>Write the word on the score sheet.</li><li>Set the decoder to a wrong baud rate and look: rubbish. Set it back.</li><li>Set the trigger Type to Serial, protocol UART, Trigger Condition Data, and the value to the code of the word's first letter. The scope now triggers on that letter.</li></ol><p><strong>Test:</strong> a word, readable, and it starts with the letter you found by hand.</p><h3 id="exercise-64-spi-the-bus-with-its-own-clock">Exercise 6.4: SPI, the bus with its own clock</h3><p>SPI uses three wires here. CS goes low to say "a message starts". SCK ticks once per bit. MOSI carries the data, highest bit first, and is read at each rising edge of SCK. Because the clock travels with the data, the scope needs no speed setting, but you can still measure it.</p><ol><li>Set the trigger back to Edge, Source: C4, Slope: Falling. Set 20 µs/div.</li><li>Each picture shows CS low, a row of clock bursts on SCK, and data on MOSI.</li><li>Zoom in on one burst. Measure one clock period with the X cursors. The clock rate is 1 ÷ that. Write it on the score sheet.</li><li>Count the clock pulses in one burst: eight. One burst is one letter.</li><li>Read the first letter by hand: note MOSI at each of the eight rising clock edges, left to right, and look the code up on Card D.</li><li>Touch Analysis &gt; Decode, Bus 2, protocol SPI.</li><li>Set CLK to C2 with Edge Select Rising, MOSI to C3, and CS to C4 with CS Type Active Low. Set all thresholds to 1.6 V.</li><li>Set Data Length 8 and Bit Order MSB.</li><li>Read the word from the decode and write it on the score sheet.</li><li>Send <code>r</code>.</li></ol><p><strong>Test:</strong> two words and two speeds, all four right. Send <code>n</code> for new secrets and play again until that is easy.</p><aside class="callout tip"><p><strong>Tip:</strong> The same method opens any serial bus. <a href="../sds804x-hd/sds804x-hd-course.html#lesson-8-serial-buses">Oscilloscope Lesson 8</a> adds I2C and CAN, and <a href="../teensy41/teensy41-course.html#lesson-6-talking-to-other-things">Teensy Lesson 6</a> builds the devices to listen to.</p></aside></section>
+<section class="chapter" id="lesson-7-sound-you-can-see"><h2>Lesson 7: Sound you can see</h2><p class="goal"><strong>Goal:</strong> look at sound in time and in frequency. <strong>Time:</strong> 1 hour. <strong>Pass:</strong> the three notes of a mystery chord, named from the FFT, before the reveal.</p><p><strong>Teensy shows off:</strong> its Audio library, a software synthesiser that computes 44,100 samples a second in the background, and MQS, which turns that into sound on an ordinary pin.</p><p><strong>Scope shows off:</strong> the FFT, which takes a waveform apart into the sine waves it is made of.</p><figure><img src="diagrams/09-spectrum.svg" alt="Spectra of a sine, a square wave, a sawtooth and a chord"><figcaption>What the FFT shows for each sound in this lesson. One bar per sine wave: across is frequency, up is strength.</figcaption></figure><h3 id="exercise-71-one-note-three-voices">Exercise 7.1: One note, three voices</h3><div class="code long"><div class="code-label">mystery_chord.ino</div><pre><code>// Sound you can see: the Audio library plays through MQS on pin 12 (and 10).
+// Serial Monitor: s sine, q square, w sawtooth (all 440 Hz), c a mystery chord of
+// three notes, r reveal the chord.
+#include &lt;Audio.h&gt;
+
+AudioSynthWaveform osc1, osc2, osc3;
+AudioMixer4        mixer;
+AudioOutputMQS     mqs;
+AudioConnection    c1(osc1, 0, mixer, 0);
+AudioConnection    c2(osc2, 0, mixer, 1);
+AudioConnection    c3(osc3, 0, mixer, 2);
+AudioConnection    c4(mixer, 0, mqs, 0);
+AudioConnection    c5(mixer, 0, mqs, 1);
+
+const char *NAMES[] = { "C4", "D4", "E4", "F4", "G4", "A4", "B4", "C5",
+                        "D5", "E5", "F5", "G5", "A5", "B5", "C6" };
+const float HZ[] = { 261.63, 293.66, 329.63, 349.23, 392.00, 440.00, 493.88, 523.25,
+                     587.33, 659.25, 698.46, 783.99, 880.00, 987.77, 1046.50 };
+int chord[3] = { 0, 2, 4 };
+
+void single(short waveform) {
+  osc1.begin(0.8, 440, waveform);
+  osc2.amplitude(0);
+  osc3.amplitude(0);
+}
+
+void mysteryChord() {
+  randomSeed(micros());
+  chord[0] = random(15);
+  do { chord[1] = random(15); } while (chord[1] == chord[0]);
+  do { chord[2] = random(15); } while (chord[2] == chord[0] || chord[2] == chord[1]);
+  osc1.begin(0.3, HZ[chord[0]], WAVEFORM_SINE);
+  osc2.begin(0.3, HZ[chord[1]], WAVEFORM_SINE);
+  osc3.begin(0.3, HZ[chord[2]], WAVEFORM_SINE);
+  Serial.println("Three notes are playing. Which? Send r to reveal.");
+}
+
+void setup() {
+  AudioMemory(12);
+  single(WAVEFORM_SINE);
+  Serial.begin(9600);
+  while (!Serial &amp;&amp; millis() &lt; 4000) { }
+  Serial.println("s sine, q square, w sawtooth, c mystery chord, r reveal");
+}
+
+void loop() {
+  if (!Serial.available()) return;
+  char c = Serial.read();
+  if (c == 's') single(WAVEFORM_SINE);
+  if (c == 'q') single(WAVEFORM_SQUARE);
+  if (c == 'w') single(WAVEFORM_SAWTOOTH);
+  if (c == 'c') mysteryChord();
+  if (c == 'r') Serial.printf("The chord: %s (%.1f Hz), %s (%.1f Hz), %s (%.1f Hz)\n",
+                              NAMES[chord[0]], HZ[chord[0]], NAMES[chord[1]], HZ[chord[1]],
+                              NAMES[chord[2]], HZ[chord[2]]);
+}</code></pre></div><ol><li>Upload the sketch. It plays a 440 Hz sine: the note A4, the one orchestras tune to.</li><li>Press <strong>Default</strong>. CH1 on SND, ground clip on GND. Only CH1 on.</li><li>Set 500 mV/div, 0 V marker three divisions below the centre, bandwidth limit 20 MHz, 1 ms/div. Trigger on C1.</li><li>A sine, a little fuzzy. Measure its Frequency: 440 Hz.</li><li>Send <code>q</code>. A square wave, with slightly rounded edges from the filter.</li><li>Send <code>w</code>. A sawtooth: a ramp and a sudden drop.</li><li>If you have speakers wired as in the Teensy course, listen to all three. Same note, three different sounds.</li></ol><p><strong>Test:</strong> three shapes, all at 440 Hz. Why do they sound different if the note is the same? The next exercise shows it.</p><aside class="callout note"><p><strong>Note:</strong> The fuzz is what is left of MQS itself. Move the probe to the wire on pin 12, before the filter, and you see what the pin really does: full-height pulses, far faster than the sound. The filter keeps their average. It is the idea of Lesson 4 again, done by hardware. Move the probe back to SND afterwards.</p></aside><h3 id="exercise-72-take-the-sound-apart">Exercise 7.2: Take the sound apart</h3><ol><li>Send <code>s</code>. Set 20 ms/div: the FFT needs many cycles to tell frequencies apart.</li><li>Press <strong>Math</strong>. Create F1 with the operator FFT and the source C1.</li><li>Choose the Hanning window and the Split display.</li><li>Set the FFT's horizontal range to start at 0 Hz and end at 5 kHz.</li><li>Touch Tools, choose Peaks and switch the table on. The table lists the peaks it finds with their frequencies.</li><li>The sine has one peak, at 440 Hz. A sine is the only sound made of a single frequency.</li><li>Send <code>q</code>. Peaks at 440, 1320, 2200, 3080 Hz: the fundamental and its odd harmonics.</li><li>Send <code>w</code>. Peaks at 440, 880, 1320, 1760 Hz …: every harmonic.</li></ol><p><strong>Test:</strong> your log lists the first four peaks for each of the three voices. The harmonics are the difference you heard.</p><h3 id="exercise-73-the-mystery-chord">Exercise 7.3: The mystery chord</h3><ol><li>Send <code>c</code>. Three sine waves play at once. In the time trace they add up to a lumpy wave that tells you little.</li><li>Look at the FFT: three peaks.</li><li>Read the three frequencies from the peaks table.</li><li>Find the nearest notes on Card D and write them on the score sheet.</li><li>Send <code>r</code>.</li></ol><p><strong>Test:</strong> three notes, all right. Send <code>c</code> again for a new chord. Two notes next to each other on the card are hard to separate; if two peaks merge, set a slower timebase, which gives the FFT finer frequency steps.</p><aside class="callout tip"><p><strong>Tip:</strong> <a href="../sds804x-hd/sds804x-hd-course.html#exercise-44-harmonics-of-a-square-wave">Oscilloscope Exercise 4.4</a> explains the FFT settings one by one, and <a href="../teensy41/teensy41-course.html#lesson-5-sound">Teensy Lesson 5</a> builds a synthesiser you can play.</p></aside></section>
+<section class="chapter" id="lesson-8-capstone-the-mystery-box"><h2>Lesson 8: Capstone: the mystery box</h2><p class="goal"><strong>Goal:</strong> use every skill of the course on signals you know nothing about. <strong>Time:</strong> 1.5 hours. <strong>Pass:</strong> at least six of the eight secrets right on the first reveal of a box.</p><p>The Teensy becomes a black box with four outputs and eight secrets. There are no steps to follow this time, only a report to fill in.</p><div class="code long"><div class="code-label">mystery_box.ino</div><pre><code>// Mystery box: four outputs, eight secrets. Measure them all, then check your report.
+//   pin 6   a PWM with a secret frequency and duty cycle
+//   pin 1   a secret word on Serial1 at a secret baud rate, ten times a second
+//   MIX     the 10 kHz pulse train (pins 8 and 9) with a secret fault, at a secret rate
+//   X       a sine (pin 2 through its RC filter) with a secret frequency and size
+// Serial Monitor: n deals a new box, r reveals the answers.
+#include &lt;math.h&gt;
+const int X_PIN = 2, PWM_PIN = 6, PIN_A = 8, PIN_B = 9;
+const char *WORDS[] = { "PLATYPUS", "MARZIPAN", "BANJO", "KUMQUAT", "WOMBAT", "ZEPPELIN",
+                        "PICKLE", "TROMBONE", "GIRAFFE", "NOODLE", "WALRUS", "BISCUIT" };
+const uint32_t BAUDS[] = { 9600, 19200, 38400, 57600, 115200 };
+const char *FAULTS[] = { "", "a short pulse", "a missing pulse", "a half-height pulse" };
+
+uint32_t pwmHz, baud;
+int dutyPercent, sineHz;
+float sineVpp;
+const char *secretWord;
+uint8_t sine[256];
+volatile uint32_t phase = 0, phaseStep = 0, pulseCount = 0, every = 5000;
+volatile int fault = 1, sineAmp = 50;
+IntervalTimer pulseTimer, sineTimer;
+elapsedMillis sinceSend;
+
+void pulse() {                      // every 100 us, as in hide_and_seek.ino
+  bool odd = (++pulseCount % every) == 0;
+  if (odd &amp;&amp; fault == 2) return;
+  digitalWriteFast(PIN_A, HIGH);
+  if (!(odd &amp;&amp; fault == 3)) digitalWriteFast(PIN_B, HIGH);
+  if (odd &amp;&amp; fault == 1) delayNanoseconds(500);
+  else delayMicroseconds(10);
+  digitalWriteFast(PIN_A, LOW);
+  digitalWriteFast(PIN_B, LOW);
+}
+
+void sineStep() {                   // every 25 us
+  phase += phaseStep;
+  analogWrite(X_PIN, 128 + (sine[phase &gt;&gt; 24] - 128) * sineAmp / 100);
+}
+
+void deal() {
+  randomSeed(micros());
+  pwmHz = 100 * random(10, 501);              // 1 kHz to 50 kHz
+  dutyPercent = 5 * random(2, 19);            // 10 % to 90 %
+  baud = BAUDS[random(5)];
+  secretWord = WORDS[random(12)];
+  sineHz = 10 * random(2, 51);                // 20 Hz to 500 Hz
+  int amp = 20 * random(1, 6);                // 20 to 100 PWM steps of amplitude
+  sineVpp = 2 * amp * 3.3 / 256;
+  analogWriteFrequency(PWM_PIN, pwmHz);
+  analogWrite(PWM_PIN, (dutyPercent * 256 + 50) / 100);
+  Serial1.end();
+  Serial1.begin(baud);
+  noInterrupts();
+  fault = random(1, 4);
+  every = random(2000, 20001);
+  pulseCount = 0;
+  sineAmp = amp;
+  phaseStep = (uint32_t)(sineHz * 4294967296.0 / 40000.0);
+  interrupts();
+  Serial.println("A new mystery box is dealt. Fill in your report, then send r.");
+}
+
+void setup() {
+  for (int i = 0; i &lt; 256; i++) sine[i] = 128 + 100 * sinf(2 * M_PI * i / 256);
+  pinMode(PIN_A, OUTPUT);
+  pinMode(PIN_B, OUTPUT);
+  analogWriteFrequency(X_PIN, 585937.5);
+  Serial.begin(9600);
+  while (!Serial &amp;&amp; millis() &lt; 4000) { }
+  deal();
+  pulseTimer.begin(pulse, 100);
+  sineTimer.begin(sineStep, 25);
+}
+
+void loop() {
+  if (sinceSend &gt;= 100) {
+    sinceSend -= 100;
+    Serial1.print(secretWord);
+  }
+  if (!Serial.available()) return;
+  char c = Serial.read();
+  if (c == 'n') deal();
+  if (c == 'r') {
+    Serial.printf("1  PWM frequency     %lu Hz\n", pwmHz);
+    Serial.printf("2  PWM duty cycle    %d %%\n", dutyPercent);
+    Serial.printf("3  Baud rate         %lu\n", baud);
+    Serial.printf("4  Word              %s\n", secretWord);
+    Serial.printf("5  Fault             %s\n", FAULTS[fault]);
+    Serial.printf("6  Fault comes every %.1f ms\n", every * 0.1);
+    Serial.printf("7  Sine frequency    %d Hz\n", sineHz);
+    Serial.printf("8  Sine size         %.2f V peak to peak\n", sineVpp);
+  }
+}</code></pre></div><h3 id="exercise-81-open-the-box">Exercise 8.1: Open the box</h3><ol><li>Upload the sketch and open the Serial Monitor. It says a box has been dealt, and nothing else.</li><li>Connect CH1 to FAST, CH2 to UART, CH3 to MIX and CH4 to X.</li><li>Copy the report below into your log, or use the score sheet.</li><li>Measure. Take as long as you need, and use any tool of the scope. Card C lists the recipes from the earlier lessons.</li><li>When every line has an answer, and not before, send <code>r</code>.</li></ol><div class="table-wrap"><table><thead><tr><th>No.</th><th>Secret</th><th>Where</th><th>Counts as right</th></tr></thead><tbody><tr><td>1</td><td>PWM frequency</td><td>FAST</td><td>within 1 %</td></tr><tr><td>2</td><td>PWM duty cycle</td><td>FAST</td><td>within 1 percentage point</td></tr><tr><td>3</td><td>Baud rate</td><td>UART</td><td>the exact standard rate</td></tr><tr><td>4</td><td>Word</td><td>UART</td><td>every letter</td></tr><tr><td>5</td><td>Kind of fault</td><td>MIX</td><td>short, missing or half-height</td></tr><tr><td>6</td><td>Time between faults</td><td>MIX</td><td>within 5 %</td></tr><tr><td>7</td><td>Sine frequency</td><td>X</td><td>within 2 %</td></tr><tr><td>8</td><td>Sine size, peak to peak</td><td>X</td><td>within 10 %</td></tr></tbody></table></div><p><strong>Test:</strong> six or more right. Then send <code>n</code> for a new box and beat your score, or your time.</p><p>Hints, if you want them:</p><ul><li>You do not know which fault is hidden on MIX. Try the three triggers of Lesson 3 in turn; only one of them will fire.</li><li>The sine on X is slow, as low as 20 Hz. Show at least two cycles or the measurements have nothing to work with.</li><li>One channel at a time is fine. Switching the others off gives the one you are using more samples.</li></ul><h3 id="exercise-82-play-it-with-someone">Exercise 8.2: Play it with someone</h3><ol><li>Deal a box and let a friend watch the Serial Monitor while you work the scope, or the other way round.</li><li>Time each other from <code>n</code> to a full report.</li><li>Explain each measurement aloud as you make it. If you can explain it, you own it.</li></ol><p><strong>Test:</strong> a second person has seen a signal hidden, found and named. That is all an oscilloscope is for.</p><h3 id="where-to-go-next">Where to go next</h3><ul><li>Change a sketch so that it hides something new: a pulse that is too <em>long</em>, two short pulses in a row, a word in lower case. Then find it.</li><li>The games used one trigger each. The <a href="../sds804x-hd/sds804x-hd-course.html#other-triggers-briefly">oscilloscope course</a> lists the rest.</li><li>Take the detective to real work: the capstone of the <a href="../sds804x-hd/sds804x-hd-course.html#lesson-9-capstone-characterise-a-project">oscilloscope course</a> measures a finished project the same way.</li></ul></section>
+<section class="chapter" id="troubleshooting"><h2>Troubleshooting</h2><div class="table-wrap"><table><thead><tr><th>Symptom</th><th>Likely cause</th><th>Fix</th></tr></thead><tbody><tr><td>The Teensy vanishes from the Mac when a ground clip goes on</td><td>The clip is on a point that is not GND</td><td>Remove it at once; clip only to the GND test wires</td></tr><tr><td>No trace at all</td><td>Channel off, trace off screen, or Normal mode with nothing to trigger on</td><td>Press the channel key; push the <strong>position</strong> knob; press <strong>Auto</strong>; or press <strong>Default</strong> and start again</td></tr><tr><td>Amplitude ten times too small or too large</td><td>Probe switch and channel Probe setting disagree</td><td>Set both to 10×</td></tr><tr><td>The trace rolls or smears</td><td>Trigger source or level wrong</td><td>Source = the channel with the signal; push the <strong>level</strong> knob</td></tr><tr><td>Fast edges ring in Lesson 1</td><td>Long ground lead</td><td>Fit the ground spring</td></tr><tr><td>The picture in Lesson 3 never updates</td><td>Wrong round for this trigger, or the limit excludes the fault</td><td>Send 1, 2 or 3 again to match the trigger; check Polarity and Limit Range</td></tr><tr><td>Search finds nothing in a long capture</td><td>Sample rate too low for 10 µs pulses, or only one fault in the capture</td><td>Switch off unused channels; raise the memory depth; capture again</td></tr><tr><td>XY mode shows a diagonal line or a blob</td><td>X and Y on the wrong channels, or one test wire is out</td><td>X on CH1, Y on CH2; check both jumpers</td></tr><tr><td>The circle is an ellipse</td><td>The two channels have different V/div</td><td>Set both to 500 mV/div</td></tr><tr><td>The Teensy's own scope prints a flat line</td><td>The jumper from X to pin 14 is missing</td><td>Fit it</td></tr><tr><td>Decode shows rubbish</td><td>Wrong baud rate, threshold or channel</td><td>Measure the bit time again; threshold 1.6 V; check which wire is on which channel</td></tr><tr><td>SPI decode shows nothing</td><td>No falling edge of CS on the screen, or CS Type wrong</td><td>Set a slower timebase so the whole burst fits; CS Type Active Low</td></tr><tr><td>No FFT peaks in the table</td><td>Span or search threshold wrong, or too few cycles</td><td>Range 0 to 5 kHz; 20 ms/div; lower the search threshold in Tools</td></tr><tr><td>A sketch does not answer in the Serial Monitor</td><td>Wrong port, or a line ending is being sent as a command</td><td>Choose the Teensy's port; the sketches ignore line endings, so send the letter again</td></tr><tr><td>Upload hangs</td><td>The loader is waiting</td><td>Press the Program button on the Teensy once</td></tr></tbody></table></div></section>
+<section class="chapter" id="reference-cards-and-practice-log"><h2>Reference cards and practice log</h2><div class="card"><div class="cut">✂ cut along the dashed line</div><h3 id="card-a-the-playground">Card A: The playground</h3><div class="table-wrap"><table><thead><tr><th>Test point</th><th>Teensy pin</th><th>Parts</th><th>Games</th></tr></thead><tbody><tr><td>UART</td><td>1 (TX1)</td><td>none</td><td>6, 8</td></tr><tr><td>X</td><td>2</td><td>10 kΩ in series, 4.7 nF to GND; jumper to 14 (A0)</td><td>4, 5, 8</td></tr><tr><td>Y</td><td>3</td><td>10 kΩ in series, 4.7 nF to GND</td><td>4</td></tr><tr><td>BTN</td><td>4</td><td>button to GND</td><td>2</td></tr><tr><td>LAMP</td><td>5</td><td>470 Ω and LED to GND</td><td>0, 2</td></tr><tr><td>FAST</td><td>6</td><td>none</td><td>0, 1, 2, 8</td></tr><tr><td>MIX</td><td>8 and 9</td><td>1 kΩ from each pin to the node</td><td>3, 8</td></tr><tr><td>CS, MOSI, SCK</td><td>10, 11, 13</td><td>none</td><td>6</td></tr><tr><td>SND</td><td>12</td><td>2.2 kΩ in series, 4.7 nF to GND</td><td>7</td></tr><tr><td>GND</td><td>GND</td><td>ground rail</td><td>all</td></tr></tbody></table></div></div><div class="card"><div class="cut">✂ cut along the dashed line</div><h3 id="card-b-before-every-game">Card B: Before every game</h3><ul class="tasks"><li class="task"><span class="box"></span>Scope warmed up; probes on 10× and channels on 10X</li><li class="task"><span class="box"></span>Every ground clip on a GND wire or tucked away; none on a signal, none on 3.3V</li><li class="task"><span class="box"></span>Hook tips on wire ends, not on header pins</li><li class="task"><span class="box"></span>USB unplugged while changing wiring</li><li class="task"><span class="box"></span>Tools ▸ USB Type: Serial; CPU Speed: 600 MHz</li><li class="task"><span class="box"></span><strong>Default</strong> pressed before setting up a new game</li><li class="task"><span class="box"></span>Answers on the score sheet <em>before</em> sending <code>r</code></li></ul></div><div class="card"><div class="cut">✂ cut along the dashed line</div><h3 id="card-c-the-detectives-recipes">Card C: The detective's recipes</h3><div class="table-wrap"><table><thead><tr><th>To find</th><th>Do</th></tr></thead><tbody><tr><td>A steady signal</td><td>Edge trigger; push <strong>level</strong> for 50 %; <strong>Measure</strong>: Frequency, +Duty Cycle, Pk-Pk</td></tr><tr><td>A frequency to 7 digits</td><td>Analysis &gt; Counter</td></tr><tr><td>One event (a press)</td><td>Edge trigger on the event, <strong>Normal</strong> or <strong>Single</strong>, trigger point near the left</td></tr><tr><td>Time between two channels</td><td>X cursors, or a delay measurement such as FFFR with Source A and Source B</td></tr><tr><td>A pulse that is too short</td><td>Trigger Type Pulse, Polarity Positive, Limit Range &lt;= a time below the normal width</td></tr><tr><td>A missing pulse</td><td>Trigger Type Interval, Slope Rising, Limit Range &gt;= 1.5 × the normal period</td></tr><tr><td>A half-height pulse</td><td>Trigger Type Runt, Polarity Positive, lower level 0.8 V, upper level 2.5 V</td></tr><tr><td>How often something happens</td><td><strong>Run/Stop</strong>, then Analysis &gt; History with its list; or a long <strong>Single</strong> and Analysis &gt; Search</td></tr><tr><td>One voltage against another</td><td>C1 = X, C2 = Y, same V/div; Acquire &gt; Menu, XY mode on</td></tr><tr><td>A baud rate</td><td>Narrowest pulse with X cursors; baud = 1 ÷ time</td></tr><tr><td>UART text</td><td>Analysis &gt; Decode, UART: RX source, baud, 8, None, 1 stop, idle High, LSB</td></tr><tr><td>SPI text</td><td>Analysis &gt; Decode, SPI: CLK with Edge Select Rising, MOSI, CS with Active Low; 8 bits, MSB</td></tr><tr><td>The notes in a sound</td><td><strong>Math</strong>, FFT, Hanning, range 0 to 5 kHz, 20 ms/div; Tools, Peaks, table on</td></tr></tbody></table></div></div><div class="card"><div class="cut">✂ cut along the dashed line</div><h3 id="card-d-numbers-for-code-breakers">Card D: Numbers for code breakers</h3><div class="table-wrap"><table><thead><tr><th>Baud rate</th><th>One bit lasts</th></tr></thead><tbody><tr><td>9600</td><td>104 µs</td></tr><tr><td>19200</td><td>52.1 µs</td></tr><tr><td>38400</td><td>26.0 µs</td></tr><tr><td>57600</td><td>17.4 µs</td></tr><tr><td>115200</td><td>8.68 µs</td></tr></tbody></table></div><p>ASCII capital letters, in hexadecimal: A 41 · B 42 · C 43 · D 44 · E 45 · F 46 · G 47 · H 48 · I 49 · J 4A · K 4B · L 4C · M 4D · N 4E · O 4F · P 50 · Q 51 · R 52 · S 53 · T 54 · U 55 · V 56 · W 57 · X 58 · Y 59 · Z 5A</p><p>Hexadecimal digits in binary: 0 0000 · 1 0001 · 2 0010 · 3 0011 · 4 0100 · 5 0101 · 6 0110 · 7 0111 · 8 1000 · 9 1001 · A 1010 · B 1011 · C 1100 · D 1101 · E 1110 · F 1111</p><div class="table-wrap"><table><thead><tr><th>Note</th><th>Hz</th><th>Note</th><th>Hz</th><th>Note</th><th>Hz</th></tr></thead><tbody><tr><td>C4</td><td>261.6</td><td>A4</td><td>440.0</td><td>F5</td><td>698.5</td></tr><tr><td>D4</td><td>293.7</td><td>B4</td><td>493.9</td><td>G5</td><td>784.0</td></tr><tr><td>E4</td><td>329.6</td><td>C5</td><td>523.3</td><td>A5</td><td>880.0</td></tr><tr><td>F4</td><td>349.2</td><td>D5</td><td>587.3</td><td>B5</td><td>987.8</td></tr><tr><td>G4</td><td>392.0</td><td>E5</td><td>659.3</td><td>C6</td><td>1046.5</td></tr></tbody></table></div><ul><li><strong>Alias frequency</strong> when sampling too slowly: the difference between the signal and the nearest multiple of the sample rate</li><li><strong>Nyquist limit:</strong> half the sample rate</li><li><strong>RC corner frequency:</strong> 1 / (2π × R × C); 10 kΩ and 4.7 nF: 3.4 kHz</li><li><strong>Scope rise time:</strong> 0.35 ÷ bandwidth; 5 ns at 70 MHz</li><li><strong>Teensy PWM:</strong> timer clock 150 MHz; counts per cycle = 150 MHz ÷ frequency; at least 2</li></ul></div><h3 id="practice-log">Practice log</h3><p>The score sheet. Write your answer first, the reveal second.</p><div class="table-wrap"><table><thead><tr><th>Date</th><th>Game and round</th><th>What I measured</th><th>My answer</th><th>The reveal</th><th>Points</th></tr></thead><tbody><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></div></section>
+<section class="chapter" id="sources"><h2>Sources</h2><ul><li>PJRC, <a href="https://www.pjrc.com/store/teensy41.html">Teensy 4.1 Development Board</a>: processor, pin counts, ports, the 3.3 V and 4 mA limits, analog input resolution.</li><li>PJRC, <a href="https://www.pjrc.com/teensy/td_pulse.html">Pulsed Output: PWM &amp; Tone</a>: which pins share a PWM timer, default and ideal PWM frequencies (585937.5 Hz at 8 bits).</li><li>PJRC, <a href="https://www.pjrc.com/teensy/td_timing_IntervalTimer.html">IntervalTimer</a>: four timers, intervals in microseconds.</li><li>Paul Stoffregen, <a href="https://github.com/PaulStoffregen/cores/tree/master/teensy4">Teensy 4 core library</a> (<code>pwm.c</code>, <code>core_pins.h</code>): how <code>analogWriteFrequency()</code> divides the bus clock, with a minimum of 2 counts; <code>delayNanoseconds()</code> and <code>digitalWriteFast()</code>. The 150 MHz bus clock at 600 MHz follows from PJRC's frequency table and is printed by <code>speed_trap.ino</code> as <code>F_BUS_ACTUAL</code>.</li><li>Siglent, <a href="https://www.batronix.com/files/Siglent/Oszilloskope/SDS800X-HD/4-Manuals/SDS800X_HD_UserManual_EN01A.pdf">SDS800X HD User Manual</a> (EN01A): XY mode in the Acquire dialog (C1 as X, C2 as Y), the Pulse, Interval and Runt triggers and their Limit Range, History and its list, Search and its types, Analysis &gt; Decode with the UART and SPI settings, the delay measurements, the FFT tools and Analysis &gt; Counter. Menus change between firmware versions; where your scope differs, look for the same word.</li><li>Siglent, <a href="https://www.siglenteu.com/wp-content/uploads/dlm_uploads/2024/07/SDS800X-HD_Datasheet_EN01D.pdf">SDS800X HD Data Sheet</a> (EN01D): bandwidth, sample rate, memory, resolution, timebase accuracy.</li><li>The <a href="../teensy41/teensy41-course.html">Teensy 4.1</a> and <a href="../sds804x-hd/sds804x-hd-course.html">oscilloscope</a> courses in this repository, for the MQS filter, the button and LED circuits, and the scope's controls.</li></ul><p>All nine sketches compile with Teensyduino 1.62 for the Teensy 4.1. They, and the scope steps, were written from the documents above and were not run on hardware for this course: where a step gives an expected value, treat it as a prediction and write down what you measure. Not verified: the display-format setting for decoded text (Exercise 6.3), the Limit Range of the Runt trigger (Exercise 3.4), the level of the MQS output, and the behaviour of pin 6 at the top frequencies of Lesson 1.</p></section>
+
+</main></body></html>

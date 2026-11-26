@@ -1,6 +1,6 @@
 # Oscilloscope Hands-On: Seeing Signals with the Siglent SDS804X HD
 
-*A practical course on the oscilloscope, from first probe to characterising your own projects, written for the Siglent SDS804X HD and useful with any modern digital scope. Last updated 2026-11-07.*
+*A practical course on the oscilloscope, from first probe to characterising your own projects, written for the Siglent SDS804X HD and useful with any modern digital scope. Last updated 2026-11-26.*
 
 **Shopping list:** see [Everything you need for all lessons](#everything-you-need-for-all-lessons).
 
@@ -33,6 +33,7 @@ Work in sessions of 60 to 120 minutes. The scope needs about 20 minutes to warm 
 
 - [ESP32 Hands-On](../esp32/README.md): the board, breadboard and circuits most lessons measure, and the board that runs the test-signal sketch. Do at least its Lessons 0 to 4 first.
 - [Teensy 4.1 Hands-On](../teensy41/README.md): the fast pin edges of Lesson 5, the MQS audio of Lesson 4 and the CAN bus of Lesson 8.
+- [Signal Playground](../teensy-scope/README.md): the playful companion to this course, with the Teensy as the signal source. It adds what this course only mentions: the Interval and Runt triggers ([Lesson 3](../teensy-scope/README.md#lesson-3-hide-and-seek)), XY mode ([Lesson 4](../teensy-scope/README.md#lesson-4-draw-on-the-scope)) and SPI decoding ([Lesson 6](../teensy-scope/README.md#lesson-6-secret-messages)).
 - [Hands-On Soldering](../soldering/README.md): the 555 blinker of Exercise 3.7 and the cable work for the current-sense lead in Lesson 6.
 - The [oscilloscope buying guide](../oscilloscope/README.md): why this scope, the alternatives, and a course-by-course list of what a scope shows in the other tutorials.
 - The REASON courses use this scope for real work: [Power and USB for Multi-Board Builds](../power-usb/README.md) (rails, ripple, load steps, stall current), [DYNAMIXEL Hands-On](../dynamixel/README.md) (decoding the servo bus) and [Safe Actuator Control](../xiao-interlock/README.md) (key-off to rail-off timing).
@@ -506,6 +507,8 @@ Once a second, the test sketch makes a 5 µs pulse instead of a 50 µs one. At 2
 
 **Test:** the scope shows only the glitch, never a normal pulse. That is how you find a rare fault: describe what makes it different, and trigger on that.
 
+> **Tip:** More of this, as a game: [Hide and seek](../teensy-scope/README.md#lesson-3-hide-and-seek) in the Signal Playground hides a short pulse, a missing pulse and a half-height pulse, and uses the Interval and Runt triggers to find them.
+
 ### Other triggers, briefly
 
 The SDS804X HD has many trigger types. You have used Edge and Pulse width; the others answer other questions:
@@ -849,6 +852,8 @@ Wrong decoding is almost always a wrong setting (baud rate, threshold, which cha
 7. Set the decoder to 19200 baud. The characters turn to garbage: this is what a baud mismatch looks like. Set it back.
 
 **Test:** decoded `Hello scope` lines with their counter; the trace triggers on the "H".
+
+> **Tip:** For practice with an unknown baud rate, and for SPI decoding, play [Secret messages](../teensy-scope/README.md#lesson-6-secret-messages) in the Signal Playground.
 
 ### Exercise 8.2: I2C decode
 

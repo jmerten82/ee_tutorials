@@ -11,6 +11,7 @@ Print-first, hands-on electrical engineering courses. Each tutorial folder holds
 | `teensy41/` | Teensy 4.1 Hands-On (Teensyduino) | `teensy41-course` |
 | `oscilloscope/` | Oscilloscope buying guide and measurement map | `oscilloscope-guide` |
 | `sds804x-hd/` | Oscilloscope Hands-On for the Siglent SDS804X HD | `sds804x-hd-course` |
+| `teensy-scope/` | Signal Playground: games for the Teensy 4.1 and the SDS804X HD together | `teensy-scope-course` |
 | `dynamixel/` | DYNAMIXEL Hands-On (X-series servos, U2D2, Python SDK) | `dynamixel-course` |
 | `xiao-interlock/` | Safe Actuator Control: interlock and fire controller on the XIAO RP2040 | `xiao-interlock-course` |
 | `power-usb/` | Power and USB for Multi-Board Builds | `power-usb-course` |

@@ -1,6 +1,6 @@
 # Power and USB for Multi-Board Builds
 
-*A practical course on powering and connecting a build of several boards from one 12 V supply: power budgets, harnesses and fuses, buck regulators, grounding, USB hubs and cables, noise, and a safe bring-up. Written around REASON's towers and useful for any robot or installation. Last updated 2026-11-07.*
+*A practical course on powering and connecting a build of several boards from one 12 V supply: power budgets, harnesses and fuses, buck regulators, grounding, USB hubs and cables, noise, and a safe bring-up. Written around REASON's towers and useful for any robot or installation. Last updated 2026-11-26.*
 
 **Shopping list:** see [Everything you need for all lessons](#everything-you-need-for-all-lessons).
 
@@ -33,6 +33,7 @@ Work in sessions of 60 to 120 minutes. Power work rewards patience: measure firs
 - [Hands-On Soldering](../soldering/README.md): the joints this course measures. [Exercise 6.1](../soldering/README.md#exercise-61-usb-cable-surgery-do-3) (USB cable surgery), [Exercise 6.2](../soldering/README.md#exercise-62-wires-onto-small-pads-and-an-inline-resistor) (wires onto pads and the inline CC resistor) and [Exercise 6.3](../soldering/README.md#exercise-63-the-12-v-harness-w7-w21) (the 12 V harness) build what Lessons 2 and 5 test.
 - [ESP32 Hands-On](../esp32/README.md) and [Teensy 4.1 Hands-On](../teensy41/README.md): brownouts, MOSFET loads and USB boards on a single bench. This course scales them up to a whole build.
 - [Oscilloscope Hands-On](../sds804x-hd/README.md): [Lesson 6](../sds804x-hd/README.md#lesson-6-power-and-current) teaches the current shunt, the USB current-sense lead and brownout triggers used here; [Exercise 4.1](../sds804x-hd/README.md#exercise-41-ripple-on-the-3v3-rail) teaches ripple measurement.
+- [Signal Playground](../teensy-scope/README.md): [Exercise 4.4](../teensy-scope/README.md#exercise-44-what-is-left-of-the-pwm) is a gentle first look at millivolt ripple before the rails of this course.
 - The [oscilloscope buying guide](../oscilloscope/README.md), for safe probing of a build that shares ground with your Mac.
 - [DYNAMIXEL Servos](../dynamixel/README.md): the servos that are the biggest and least predictable load on the 12 V bus.
 - [The XIAO RP2040 and the Interlock](../xiao-interlock/README.md): the controller and the firing interlock that sit on the rails this course designs.

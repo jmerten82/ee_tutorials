@@ -1,6 +1,6 @@
 # DYNAMIXEL Hands-On: Smart Servos from the Mac
 
-*A practical course on ROBOTIS DYNAMIXEL X-series servos on a TTL bus, driven from a Mac through a U2D2: wiring and power, DYNAMIXEL Wizard 2.0, Protocol 2.0 by hand, the control table, Python with the DYNAMIXEL SDK, and a calibrated multi-servo tower rig. Last updated 2026-11-07.*
+*A practical course on ROBOTIS DYNAMIXEL X-series servos on a TTL bus, driven from a Mac through a U2D2: wiring and power, DYNAMIXEL Wizard 2.0, Protocol 2.0 by hand, the control table, Python with the DYNAMIXEL SDK, and a calibrated multi-servo tower rig. Last updated 2026-11-26.*
 
 **Shopping list:** see [Everything you need for all lessons](#everything-you-need-for-all-lessons).
 
@@ -34,6 +34,7 @@ Work in sessions of 60 to 120 minutes. Keep the rig clamped to the bench and you
 
 - [Hands-On Soldering](../soldering/README.md): the REASON practice track explains which servo leads are crimped and never soldered ([Where each REASON joint is practised](../soldering/README.md#where-each-reason-joint-is-practised)), and the 12 V harness this rig is powered from ([Exercise 6.3](../soldering/README.md#exercise-63-the-12-v-harness-w7-w21)).
 - [Oscilloscope Hands-On](../sds804x-hd/README.md): Lesson 3 decodes the servo bus with the UART decoder from [Exercise 8.1](../sds804x-hd/README.md#exercise-81-uart), and Lesson 2 measures the supply current with the two-probe method from [Lesson 6](../sds804x-hd/README.md#lesson-6-power-and-current).
+- [Signal Playground](../teensy-scope/README.md): [Lesson 6](../teensy-scope/README.md#lesson-6-secret-messages) practises finding an unknown baud rate and reading a UART by hand, the skill behind Lesson 3 here.
 - [ESP32 Hands-On](../esp32/README.md) and [Teensy 4.1 Hands-On](../teensy41/README.md): serial ports, levels and supplies from the microcontroller side. A Teensy can drive a DYNAMIXEL bus too (see Going further in Lesson 8).
 - [XIAO Interlock](../xiao-interlock/README.md): the firing interlock and controller that share the tower with these servos.
 - [Power and USB](../power-usb/README.md): the 12 V distribution, bucks and USB hubs that feed the rig and the U2D2.
