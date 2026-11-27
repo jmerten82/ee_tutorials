@@ -1,6 +1,6 @@
 # Safe Actuator Control: Interlocks and a Fire Controller on the XIAO RP2040
 
-*A practical course on controlling a 12 V actuator safely: a hardware interlock first, fail-safe firmware second, written around REASON's tower 2 and a Seeed XIAO RP2040. Last updated 2026-11-26.*
+*A practical course on controlling a 12 V actuator safely: a hardware interlock first, fail-safe firmware second, written around REASON's tower 2 and a Seeed XIAO RP2040. Last updated 2026-11-27.*
 
 **Shopping list:** see [Everything you need for all lessons](#everything-you-need-for-all-lessons).
 
@@ -38,6 +38,7 @@ Work in sessions of 60 to 120 minutes, and never alone with 12 V and a moving ac
 - [ESP32 Hands-On](../esp32/README.md) and [Teensy 4.1 Hands-On](../teensy41/README.md): digital inputs, debouncing, PWM and the [low-side MOSFET switch](../esp32/README.md#the-low-side-switch) are taught there in more depth.
 - [Oscilloscope Hands-On](../sds804x-hd/README.md): Lessons 2 and 7 here measure the output and the interlock timing with the SDS804X HD.
 - [Signal Playground](../teensy-scope/README.md): [Lesson 2](../teensy-scope/README.md#lesson-2-reaction-duel) (timing from an input edge to an output edge) and [Lesson 3](../teensy-scope/README.md#lesson-3-hide-and-seek) (triggering on rare faults) are light-hearted practice for the measurements in Lessons 2 and 7 here.
+- [Trigger Hands-On](../trigger/README.md): how to make the scope wait for a rare event, and in [Exercise 5.6](../trigger/README.md#exercise-56-the-witness) the trick of raising a spare pin at the moment the firmware detects a fault.
 - [DYNAMIXEL servos](../dynamixel/README.md) and [Power and USB](../power-usb/README.md): the other parts of the REASON towers, written alongside this course.
 
 ## Safety design

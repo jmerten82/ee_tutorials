@@ -1,6 +1,6 @@
 # Signal Playground: Teensy 4.1 Meets the SDS804X HD
 
-*Nine games for two instruments: the Teensy 4.1 makes signals, hides things in them and keeps secrets; the Siglent SDS804X HD finds them out. Last updated 2026-11-26.*
+*Nine games for two instruments: the Teensy 4.1 makes signals, hides things in them and keeps secrets; the Siglent SDS804X HD finds them out. Last updated 2026-11-27.*
 
 **Shopping list:** see [Everything you need for all lessons](#everything-you-need-for-all-lessons). If you have done the Teensy and oscilloscope courses, you already own nearly all of it.
 
@@ -36,6 +36,7 @@ About 11 hours in total. Work in sessions of 60 to 90 minutes: one game is one s
 
 - [Teensy 4.1 Hands-On](../teensy41/README.md) teaches the board properly: power, pins, timing, USB, audio and buses. This course borrows its Lesson 0 and shows on the scope what its Lessons 1, 2, 5 and 6 do.
 - [Oscilloscope Hands-On](../sds804x-hd/README.md) teaches the scope properly, with the ESP32 as its signal source. This course is the playful companion: shorter, with the Teensy as the source, and with XY mode, the Runt and Interval triggers and SPI decoding, which that course only mentions.
+- [Trigger Hands-On](../trigger/README.md) runs on this course's breadboard, unchanged, and explains slowly what the triggers of Lessons 2 and 3 do: the three modes, the trigger position, holdoff, and the Pulse, Interval, Dropout and Runt triggers. Do it first if a game here leaves you with an empty screen.
 - The [oscilloscope buying guide](../oscilloscope/README.md) explains bandwidth, sample rate and memory, the numbers on the scope's player card.
 - [ESP32 Hands-On](../esp32/README.md): the same games can be played with an ESP32, but the sketches here use Teensy-only features (`IntervalTimer`, `delayNanoseconds()`, the Audio library).
 - [Hands-On Soldering](../soldering/README.md): the Teensy's headers, if they are not soldered yet.
@@ -551,7 +552,7 @@ A missing pulse has no shape to trigger on. What is different is the gap: 200 µ
 
 **Test:** the height is half of the normal pulses within a few percent, and the rate agrees with the reveal.
 
-> **Note:** A runt on a real bus means two outputs are fighting over one wire, or a driver is too weak. The pulse-width trick of round 1 is the one you will use most: [oscilloscope Exercise 3.3](../sds804x-hd/README.md#exercise-33-pulse-width-trigger-find-the-glitch) has another go at it.
+> **Note:** A runt on a real bus means two outputs are fighting over one wire, or a driver is too weak. The pulse-width trick of round 1 is the one you will use most: [oscilloscope Exercise 3.3](../sds804x-hd/README.md#exercise-33-pulse-width-trigger-find-the-glitch) has another go at it. [Trigger Hands-On Lesson 5](../trigger/README.md#lesson-5-triggers-that-describe-a-fault) explains each of these triggers step by step, with the moment at which it fires.
 
 ## Lesson 4: Draw on the scope
 
@@ -1188,6 +1189,7 @@ Hints, if you want them:
 
 - Change a sketch so that it hides something new: a pulse that is too *long*, two short pulses in a row, a word in lower case. Then find it.
 - The games used one trigger each. The [oscilloscope course](../sds804x-hd/README.md#other-triggers-briefly) lists the rest.
+- [Trigger Hands-On](../trigger/README.md) goes through the trigger from the beginning, on this breadboard: modes, trigger position, holdoff, noise, and a quiz of its own.
 - Take the detective to real work: the capstone of the [oscilloscope course](../sds804x-hd/README.md#lesson-9-capstone-characterise-a-project) measures a finished project the same way.
 
 ## Troubleshooting
@@ -1195,7 +1197,7 @@ Hints, if you want them:
 | Symptom | Likely cause | Fix |
 | --- | --- | --- |
 | The Teensy vanishes from the Mac when a ground clip goes on | The clip is on a point that is not GND | Remove it at once; clip only to the GND test wires |
-| No trace at all | Channel off, trace off screen, or Normal mode with nothing to trigger on | Press the channel key; push the **position** knob; press **Auto**; or press **Default** and start again |
+| No trace at all | Channel off, trace off screen, or Normal mode with nothing to trigger on | Press the channel key; push the **position** knob; press **Auto**; or press **Default** and start again. [Trigger Hands-On Exercise 2.3](../trigger/README.md#exercise-23-the-empty-screen-and-the-way-out) is the full way out |
 | Amplitude ten times too small or too large | Probe switch and channel Probe setting disagree | Set both to 10× |
 | The trace rolls or smears | Trigger source or level wrong | Source = the channel with the signal; push the **level** knob |
 | Fast edges ring in Lesson 1 | Long ground lead | Fit the ground spring |

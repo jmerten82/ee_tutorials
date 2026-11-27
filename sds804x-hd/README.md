@@ -1,6 +1,6 @@
 # Oscilloscope Hands-On: Seeing Signals with the Siglent SDS804X HD
 
-*A practical course on the oscilloscope, from first probe to characterising your own projects, written for the Siglent SDS804X HD and useful with any modern digital scope. Last updated 2026-11-26.*
+*A practical course on the oscilloscope, from first probe to characterising your own projects, written for the Siglent SDS804X HD and useful with any modern digital scope. Last updated 2026-11-27.*
 
 **Shopping list:** see [Everything you need for all lessons](#everything-you-need-for-all-lessons).
 
@@ -34,6 +34,7 @@ Work in sessions of 60 to 120 minutes. The scope needs about 20 minutes to warm 
 - [ESP32 Hands-On](../esp32/README.md): the board, breadboard and circuits most lessons measure, and the board that runs the test-signal sketch. Do at least its Lessons 0 to 4 first.
 - [Teensy 4.1 Hands-On](../teensy41/README.md): the fast pin edges of Lesson 5, the MQS audio of Lesson 4 and the CAN bus of Lesson 8.
 - [Signal Playground](../teensy-scope/README.md): the playful companion to this course, with the Teensy as the signal source. It adds what this course only mentions: the Interval and Runt triggers ([Lesson 3](../teensy-scope/README.md#lesson-3-hide-and-seek)), XY mode ([Lesson 4](../teensy-scope/README.md#lesson-4-draw-on-the-scope)) and SPI decoding ([Lesson 6](../teensy-scope/README.md#lesson-6-secret-messages)).
+- [Trigger Hands-On](../trigger/README.md): a slow, thorough course on the trigger alone, with the Teensy as the signal source. It takes [the trigger](#the-trigger) and [Lesson 3](#lesson-3-catching-events) of this course apart: Auto, Normal and Single, the trigger position, holdoff, Noise Reject, and the Pulse, Interval, Dropout, Runt and Serial triggers. Do it if a trigger here leaves you with an empty screen.
 - [Hands-On Soldering](../soldering/README.md): the 555 blinker of Exercise 3.7 and the cable work for the current-sense lead in Lesson 6.
 - The [oscilloscope buying guide](../oscilloscope/README.md): why this scope, the alternatives, and a course-by-course list of what a scope shows in the other tutorials.
 - The REASON courses use this scope for real work: [Power and USB for Multi-Board Builds](../power-usb/README.md) (rails, ripple, load steps, stall current), [DYNAMIXEL Hands-On](../dynamixel/README.md) (decoding the servo bus) and [Safe Actuator Control](../xiao-interlock/README.md) (key-off to rail-off timing).
@@ -376,6 +377,8 @@ The **trigger mode** decides what happens when there is no trigger:
 
 **Test:** press **Default**, then set up the PWM by hand, with the trigger on the rising edge at 1.65 V, in under a minute.
 
+> **Tip:** If the trigger still feels like magic, [Trigger Hands-On](../trigger/README.md) spends a whole course on it: [Lesson 1](../trigger/README.md#lesson-1-level-slope-and-source) on level, slope and source, and [Lesson 2](../trigger/README.md#lesson-2-auto-normal-and-single) on the three modes and the empty screen in Normal mode.
+
 ### Exercise 1.4: Two channels, one trigger
 
 1. Probe CH2 on the GPIO27 pulse wire, ground on GND. Set CH2 to 1 V/div and move its 0 V level to the bottom half of the screen with its **position** knob, so the traces do not overlap.
@@ -495,6 +498,8 @@ The ESP32 course counted bounces in software. Here you see them.
 2. With 200 µs/div and the trigger point at the left, each bounce edge could itself trigger a new picture. Open the trigger dialog and set Holdoff to 50 ms. Now, after a trigger, the scope ignores everything for 50 ms: one press, one picture.
 
 Holdoff is the cure for a picture that keeps jumping on a burst of edges.
+
+> **Tip:** [Trigger Hands-On Exercise 4.2](../trigger/README.md#exercise-42-holdoff) shows holdoff on a burst in which every pulse has a different width, so you can see which edge the scope chose.
 
 ### Exercise 3.3: Pulse-width trigger: find the glitch
 

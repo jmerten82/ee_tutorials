@@ -1,6 +1,6 @@
 # An Oscilloscope for the EE Tutorials: What to Buy and What to Measure
 
-*A buying guide and a map of oscilloscope measurements for the soldering, ESP32 and Teensy 4.1 courses in this repository. Last updated 2026-11-26.*
+*A buying guide and a map of oscilloscope measurements for the soldering, ESP32 and Teensy 4.1 courses in this repository. Last updated 2026-11-27.*
 
 **Printable version:** print [`oscilloscope-guide.pdf`](oscilloscope-guide.pdf). It has the whole guide, two cut-out bench cards and a measurement log. You can also read [`oscilloscope-guide.html`](oscilloscope-guide.html) in a browser. From the repository root, `node tools/build-course.mjs oscilloscope` rebuilds both (it needs Google Chrome).
 
@@ -21,6 +21,7 @@ Most buying information comes from hobbyist review sites and forums, not manufac
 
 - [Oscilloscope Hands-On](../sds804x-hd/README.md) is the full course that grew out of this guide, written for the Siglent SDS804X HD.
 - [Signal Playground](../teensy-scope/README.md) is the short, playful way in: nine games in which the Teensy 4.1 hides things and the SDS804X HD finds them.
+- [Trigger Hands-On](../trigger/README.md) is a course on the one part of a scope that confuses most people at first: the trigger, its modes and its types.
 - The measurement tables below point into [Hands-On Soldering](../soldering/README.md), [ESP32 Hands-On](../esp32/README.md) and [Teensy 4.1 Hands-On](../teensy41/README.md); those courses link back with **With a scope** tips.
 - The REASON courses ([DYNAMIXEL Hands-On](../dynamixel/README.md), [Safe Actuator Control](../xiao-interlock/README.md) and [Power and USB for Multi-Board Builds](../power-usb/README.md)) put the scope to work on servos, an interlock and a 12 V power tree.
 

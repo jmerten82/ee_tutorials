@@ -1,6 +1,6 @@
 # Teensy 4.1 Hands-On: A Practical Course
 
-*From the first blink to a USB MIDI desk synth, on real parts. Last updated 2026-11-26.*
+*From the first blink to a USB MIDI desk synth, on real parts. Last updated 2026-11-27.*
 
 **Shopping list:** see [Everything you need for all lessons](#everything-you-need-for-all-lessons).
 
@@ -43,6 +43,7 @@ Work in sessions of 60–90 minutes and stop with something working. When a sket
 - [ESP32 Hands-On](../esp32/README.md) covers the same basics with Wi-Fi, deep sleep and battery life instead of USB devices and audio. Do the two courses in either order.
 - [Oscilloscope Hands-On](../sds804x-hd/README.md) uses the Teensy for its fastest signals: pin edges in [Lesson 5](../sds804x-hd/README.md#lesson-5-edges-and-probing), MQS audio in [Exercise 4.6](../sds804x-hd/README.md#exercise-46-optional-teensy-mqs-audio) and the CAN bus in [Exercise 8.4](../sds804x-hd/README.md#exercise-84-can). Look for **With a scope** tips in the lessons below.
 - [Signal Playground](../teensy-scope/README.md) puts this board and the scope on one bench for nine short games: a speed trap, a reaction duel, hide and seek with triggers, drawing in XY mode, secret messages and sound. A good break after Lesson 2.
+- [Trigger Hands-On](../trigger/README.md) uses this board as a signal source as well: one sketch makes rare pulses, bursts, noise and UART bytes, and the course teaches the scope's trigger on them, one setting at a time.
 - The [oscilloscope buying guide](../oscilloscope/README.md) lists what a scope shows in each exercise of this course.
 - For REASON's towers: [DYNAMIXEL Hands-On](../dynamixel/README.md), [Safe Actuator Control](../xiao-interlock/README.md) and [Power and USB for Multi-Board Builds](../power-usb/README.md).
 

@@ -1,6 +1,6 @@
 # ESP32 Hands-On: From Blink to a Wi-Fi Climate Monitor
 
-*A practical course for the ESP32-DevKitC V4 with Arduino IDE 2 on a Mac. Last updated 2026-11-26.*
+*A practical course for the ESP32-DevKitC V4 with Arduino IDE 2 on a Mac. Last updated 2026-11-27.*
 
 **Shopping list:** see [Everything you need for all lessons](#everything-you-need-for-all-lessons).
 
@@ -35,6 +35,7 @@ Work in sessions of 60 to 120 minutes. Debugging a circuit while tired is how wi
 - [Teensy 4.1 Hands-On](../teensy41/README.md) covers the same basics on a faster board, with no Wi-Fi but USB MIDI, audio, SD logging and CAN: [bounce](../teensy41/README.md#exercise-12-read-a-button-and-meet-bounce), [PWM](../teensy41/README.md#exercise-24-fade-an-led-with-pwm), a [12 V MOSFET switch](../teensy41/README.md#exercise-25-switch-12-v-with-a-mosfet) and [I2C](../teensy41/README.md#exercise-62-an-i2c-sensor-and-an-oled). Do the two courses in either order.
 - [Oscilloscope Hands-On](../sds804x-hd/README.md) is built on this course's circuits. The ESP32 becomes its test-signal generator, and the button, MOSFET driver, I2C sensor and Wi-Fi sketches return as measurement exercises. Look for **With a scope** tips in the lessons below.
 - [Signal Playground](../teensy-scope/README.md) is a set of scope games played with the Teensy 4.1; its ideas (PWM as an analog output, aliasing, reading a UART by hand) apply to the ESP32 as well.
+- [Trigger Hands-On](../trigger/README.md) teaches the oscilloscope's trigger with a Teensy 4.1 as the signal source; what it teaches applies to every signal this course makes.
 - The [oscilloscope buying guide](../oscilloscope/README.md) lists what a scope shows in each exercise of this course.
 - For REASON's towers: [DYNAMIXEL Hands-On](../dynamixel/README.md), [Safe Actuator Control](../xiao-interlock/README.md) (a XIAO RP2040 instead of the ESP32, same Arduino habits) and [Power and USB for Multi-Board Builds](../power-usb/README.md).
 
